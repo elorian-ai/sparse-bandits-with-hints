@@ -1,0 +1,104 @@
+\section{Model and main consequences}
+\label{sec:setup-results}
+
+Fix integers $d\geq2$, $T\geq1$, $1\leq s\leq d$, and $M\geq1$, and a constant $c\in(0,1/2]$. The sparse parameter class is
+\[
+ \Theta_s(c)=\{\theta\in\mathbb R^d:\|\theta\|_0\leq s,
+                    \ c\leq\|\theta\|_2\leq1\}.
+\]
+The learner knows $d,T$ and an upper bound $s$, but does not know the support or the actual norm of $\theta$. The initial hint list $\mathcal H_0=(h_1,\ldots,h_M)$ lies in $B_2^d$. Lists with fewer hints and repeated hints are permitted. Both $\theta$ and the hints are fixed before the learner draws its private randomness. Hints may be arbitrarily related to $\theta$; there is no accuracy promise in the upper bound.
+
+At each time $t$, the learner chooses an action $x_t\in B_2^d$ based on the hints and previous observations, and observes
+\[
+ Y_t=\theta^\top x_t+\eta_t.
+\]
+Let $\mathcal G_t$ contain the full initial random sketch, previous actions and observations, and every decision made before observing $Y_t$, including the current action. The noise assumption is
+\[
+ \mathbb E[\exp(\lambda\eta_t)\mid\mathcal G_t]
+       \leq \exp(\lambda^2/2)\qquad\text{for every }\lambda\in\mathbb R.
+\]
+In particular, the noise is conditionally centered. Independent centered $1$-sub-Gaussian noises, independent also of the learner's randomization, are a sufficient special case. For the lower bounds we use independent $N(0,1)$ noise.
+
+Let $r=\|\theta\|_2$, so the optimal action is $x^\star=\theta/r$. Define
+\begin{align*}
+ \Delta_{\mathcal H_0}&=r-\max_{h\in\mathcal H_0}\theta^\top h,\\
+ R_T&=\sum_{t=1}^T(r-\theta^\top x_t),\\
+ R_{T,\mathcal H_0}&=\sum_{t=1}^T
+              \left(\max_{h\in\mathcal H_0}\theta^\top h-\theta^\top x_t\right).
+\end{align*}
+These random pseudo-regrets obey $R_T=T\Delta_{\mathcal H_0}+R_{T,\mathcal H_0}$ exactly. Upper bounds will hold with high probability; lower bounds concern expectation over the learner and observation noise. The notation $\widetilde O$ suppresses logarithmic factors in $d,T,M$ and the inverse failure probability, as well as constants depending on the fixed $c$.
+
+\subsection{Sparse upper bound}
+
+\begin{theorem}[Sparse bandits with multiple initial hints]
+\label{thm:main-sparse}
+For every $\delta\in(0,1)$, there is an algorithm for $\Theta_s(c)$ that satisfies, with probability at least $1-\delta$, simultaneously
+\begin{align}
+ R_T&=\widetilde O(\sqrt{sdT}),
+ \label{eq:main-robust}\\
+ R_{T,\mathcal H_0}
+   &=\widetilde O\left(\sqrt{MT}+\sqrt{dT/s}\right).
+ \label{eq:main-hinted}
+\end{align}
+Consequently, \eqref{eq:intro-main} holds with coefficient exactly one on $T\Delta_{\mathcal H_0}$. Every total-regret bound may additionally be capped by $2T$.
+\end{theorem}
+
+\begin{proof}
+Normalize nonzero hints and add their negatives, obtaining a symmetric unit set $\mathcal H$ of size $m\leq2M$; use an arbitrary antipodal pair if all hints are zero. The best reward in this expanded set is at least the original best reward. Use the reduction of Theorem~\ref{thm:upper-shared-probe} with the UCB selector of Lemma~\ref{lem:upper-ucb} and a sparse fallback from \citet{abbasi2012sparse}. Choose a deterministic valid fallback budget $F$ with $F\geq\sqrt{sdT}$ and $F=\widetilde O(\sqrt{sdT})$, inflating the budget if necessary. Substitution gives \eqref{eq:main-robust} and \eqref{eq:main-hinted} for the expanded hint set. The latter bound transfers to $\mathcal H_0$ because its comparator reward can only be smaller. Finally $0\leq R_T\leq2T$ pathwise.
+\end{proof}
+
+The theorem uses a known sparsity upper bound to choose the fallback budget. No minimum nonzero coordinate magnitude, support-recovery guarantee, or correctness promise for any hint is assumed.
+
+\subsection{The robustness--consistency tradeoff}
+
+The main theorem is one point in a larger family. If a fallback budget is deliberately increased to
+\[
+ F=\widetilde\Theta(b\sqrt T),\qquad
+ \sqrt{sd}\leq b\leq d,
+\]
+then the same construction yields
+\begin{equation}
+ R_T=\widetilde O(b\sqrt T),\qquad
+ R_{T,\mathcal H_0}
+   =\widetilde O\left(\left(\sqrt M+\frac db\right)\sqrt T\right).
+ \label{eq:budget-family}
+\end{equation}
+Here the notation means that the chosen deterministic budget is at least $b\sqrt T$ and at most that quantity times the required logarithmic factors. It is not an inversion of an upper bound on $F$.
+
+In the meaningful sublinear regime, the lower bounds in Section~\ref{sec:lower-bounds} show that this tradeoff cannot be improved in polynomial order for $1\leq M\leq d$. Specifically, if an algorithm has worst-case expected regret at most $W$ over $\Theta_s(c)$ and all such hint lists, its largest expected regret on perfectly hinted instances must satisfy
+\begin{equation}
+ C+1\gtrsim \frac{(d-1)T}{W},
+ \qquad
+ C\gtrsim\min\{T,\sqrt{\min\{M-1,d-1\}T}\}.
+ \label{eq:main-lower-summary}
+\end{equation}
+The first statement requires $s\geq2$ and $W$ smaller than a universal constant times $T$. The second is vacuous when $M=1$ and holds even under a promise that a hint is optimal. For $W=\widetilde O(\sqrt{sdT})$, these imply the necessary overhead
+\[
+ \widetilde\Omega\left(\max\{\sqrt{MT},\sqrt{dT/s}\}\right)
+\]
+when $2\leq M\leq d$; for $M=1$ the first inequality supplies the needed rate. The sum in the upper bound is at most twice the corresponding maximum, so logarithmic factors are the only remaining rate gap at this robustness level.
+
+\subsection{Two regimes in the number of hints}
+
+At the standard sparse budget, the transition occurs at $M\asymp d/s$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hint range & Dominant cost & Perfect-hint regret scale\\
+\midrule
+$1\leq M\lesssim d/s$ & Validation & $\sqrt{dT/s}$\\
+$d/s\lesssim M\leq d$ & Hint selection & $\sqrt{MT}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries suppress logarithms and constants. The guarantee holds for arbitrary fixed hint collections; it is a worst-case statement about their geometry. Duplicate or highly redundant hints can be easier.
+
+For a single hint, the ratio between the robust scale $\sqrt{sdT}$ and the best possible perfect-hint scale $\sqrt{dT/s}$ is $s$. Thus two-sparse parameters already prevent a polynomial gain from a single untrusted hint at the sparse robust budget. For $s=d$, the reduction recovers the dense guarantee $\widetilde O(d\sqrt T)$ together with $\widetilde O(\sqrt{MT})$ best-hint regret.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.96\linewidth]{figures/rate_comparison.pdf}
+ \caption{Polynomial rate scalings at the sparse robustness budget, with $d=1024$. The solid curves show $\min\{\sqrt{sd},\sqrt M+\sqrt{d/s}\}$ and the dashed curves show $\max\{\sqrt M,\sqrt{d/s}\}$, both after dividing regret by $\sqrt T$. Logarithms and theorem constants are omitted. These are analytical rate illustrations, not simulated regret or finite-sample confidence bounds. The transition between validation and selection is at $M\asymp d/s$.}
+ \label{fig:rate-comparison}
+\end{figure}
+\FloatBarrier

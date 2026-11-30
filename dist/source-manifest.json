@@ -1,0 +1,11 @@
+{
+  "main.tex": "59f68bd6fa276dc45ec0f9194b366759f594e443d50c44fb7d81bd022ebb5831",
+  "main.bbl": "2bcd9b57a87d2b21c9802340ef5db1bf5155dac95118aaf807eb0778518e8a22",
+  "references.bib": "ebd43558e369a2dbb3adc945b5c4bc387e9cc960c681fa155eb3d449dbdd85d4",
+  "sections/discussion.tex": "3fc383352d557bcbea8c5cf53fa96994deccc20e2a41acb1ac7296ba6a301b8b",
+  "sections/lower.tex": "5b3265ee4a36a33599dddc0de8ed2732a6d9bcbac0fa195e30a965ab001ba38c",
+  "sections/related.tex": "2f07d22a31d178fba1b250482ecdb705fa4a6d453425fc497c4481de7ac2e86d",
+  "sections/setup_results.tex": "528ab38d247d88c764f41ce4a04e3ccc9102161465f07bc40d47cd35d15c2232",
+  "sections/upper.tex": "f4121e3a6e98be66fecb0929996392fd4ef93442118c19e1605df337f7ea50db",
+  "figures/rate_comparison.pdf": "d1f0316d08f9ec88688d530e9f868edafe33f05f4ee6d83f26fe0b7bf3527267"
+}

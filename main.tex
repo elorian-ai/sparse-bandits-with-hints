@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array,graphicx,placeins}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Shared Validation for Sparse Linear Bandits with Multiple Hints},pdfauthor={Richard Zhang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Reg}{R}
+\newcommand{\HReg}{R_{\cH}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\TV}{TV}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{Shared Validation for Sparse Linear Bandits\\with Multiple Hints}
+\author{Richard Zhang}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study stochastic linear bandits on the Euclidean unit ball with scalar additive noise, an unknown parameter having at most $s$ nonzero coordinates, and $M$ initial action hints. The support is unknown, and the parameter norm is unknown but bounded above and below by positive constants. We construct a shared-validation reduction that separates selection among hints from certification of their quality. Given a fallback regret budget $F\geq\sqrt{dT}$, the reduction guarantees $\widetilde O(F)$ total regret and $\widetilde O(\sqrt{MT}+dT/F)$ regret relative to the best supplied hint. With a sparse fallback this yields total regret $\widetilde O(\sqrt{sdT})$ and best-hint regret $\widetilde O((\sqrt M+\sqrt{d/s})\sqrt T)$. The construction uses paired normalized perturbations to obtain both an unbiased hint reward and a projection of the parameter shared across every hint. A random sketch simultaneously certifies the residuals of all hints. We prove two lower bounds using only two-sparse parameters: a robustness--consistency obstruction of order $dT$ and a perfect-hint search cost of order $\sqrt{MT}$ for $2\leq M\leq d$. These match the polynomial dependence of the upper bound at the stated sparse robustness level in the nontrivial horizon regime. The dense specialization improves the previously established $M^{2/3}\sqrt T$ multiple-hint upper bound to $\sqrt{MT}$, up to logarithms.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+An initial suggested action can be valuable in a stochastic linear bandit, but its value depends on whether the learner must remain reliable when the suggestion is wrong. With several suggestions, the learner must both identify a competitive hint and determine whether the entire collection is misleading. Sparsity introduces a further distinction: a small number of relevant coordinates need not be a known set of relevant coordinates.
+
+We investigate these questions for the Euclidean unit ball under scalar additive observation noise. The parameter has at most $s$ nonzero coordinates in a fixed, known coordinate system, while its support is unknown. The learner receives $M$ proposed actions before interaction. We require one algorithm to achieve a uniform regret guarantee over the sparse parameter class and a smaller regret relative to the best hint when the supplied information is useful.
+
+The dense initial-hint problem was introduced by \citet{cutkosky2022hints}. Their multiple-hint algorithm has regret $\widetilde O(M^{2/3}\sqrt T)$ against the best hint while retaining $\widetilde O(d\sqrt T)$ worst-case regret. A direct attempt to combine such a result with sparse estimation misses an information cost: certifying that a hint is correct may require checking a weak component on any one of the ambient coordinates. In fact, the relevant robustness obstruction can already be witnessed by parameters with two nonzero entries.
+
+Our algorithm addresses the multiple-hint cost through shared measurements. If $h$ is a currently selected hint and $g$ is a probing direction, two normalized actions proportional to $h+\varepsilon g$ and $h-\varepsilon g$ produce two linear observations. Their sum estimates the reward of $h$; their difference estimates the projection $\theta^\top g$, independently of which hint was selected. The regret cost of this pair is quadratic in $\varepsilon$. By cycling through a small collection of random directions, we accumulate one common sketch of $\theta$ that validates all the hints simultaneously.
+
+\paragraph{Contributions.}
+First, we prove a modular upper bound: for a fallback budget $F\geq\sqrt{dT}$, total regret is $\widetilde O(F)$ and regret relative to the best hint is $\widetilde O(\sqrt{MT}+dT/F)$. The proof gives explicit confidence radii, an implementable finite-arm selector, and a stopping rule that preserves coefficient one on the best-hint approximation penalty. Second, combining this reduction with a standard sparse fallback gives the unknown-support guarantee
+\begin{equation}
+ R_T\leq\min\left\{
+ \widetilde O(\sqrt{sdT}),\quad
+ T\Delta_{\cH}+\widetilde O\bigl((\sqrt M+\sqrt{d/s})\sqrt T\bigr)
+ \right\}.
+ \label{eq:intro-main}
+\end{equation}
+Third, we prove finite-time lower bounds for both terms in the hinted overhead. One bounds the regret at a perfectly hinted instance in terms of uniform robustness; the other remains valid even if one supplied hint is promised to be optimal and the learner may act anywhere in the ball. Both constructions use at most two nonzero coordinates per parameter.
+
+\paragraph{What the optimality statement means.}
+Our result characterizes the hinted overhead at a prescribed robustness level. It does not require a new proof that the chosen sparse fallback is minimax optimal in every fixed-norm or short-horizon subclass. Matching polynomial rates are asserted for $2\leq s\leq d$, $1\leq M\leq d$, and a sublinear robustness budget. We state the saturation terms and the exceptional one-sparse and one-hint promise cases explicitly. The paper concerns exact sparsity throughout.
+
+\input{sections/related}
+\input{sections/setup_results}
+\input{sections/upper}
+\input{sections/lower}
+\input{sections/discussion}
+
+{\small
+\setlength{\bibsep}{5pt}
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+\end{document}

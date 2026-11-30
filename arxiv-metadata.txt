@@ -1,0 +1,18 @@
+Title: Shared Validation for Sparse Linear Bandits with Multiple Hints
+
+Working author line: Richard Zhang
+Date: November 30, 2026
+Comments: 20 pages, 1 figure.
+Suggested primary category: cs.LG
+Possible cross-list: stat.ML
+Status: Research draft; not submitted to arXiv.
+License: To be selected by the author during submission.
+Affiliation, coauthors, acknowledgments, and preferred author spelling: confirm before submission.
+
+Abstract:
+We study stochastic linear bandits on the Euclidean unit ball with scalar additive noise, an unknown parameter having at most s nonzero coordinates, and M initial action hints. The support is unknown, and the parameter norm is unknown but bounded above and below by positive constants. We construct a shared-validation reduction that separates selection among hints from certification of their quality. Given a fallback regret budget F >= sqrt(dT), the reduction guarantees O-tilde(F) total regret and O-tilde(sqrt(MT)+dT/F) regret relative to the best supplied hint. With a sparse fallback this yields total regret O-tilde(sqrt(sdT)) and best-hint regret O-tilde((sqrt(M)+sqrt(d/s))*sqrt(T)). The construction uses paired normalized perturbations to obtain both an unbiased hint reward and a projection of the parameter shared across every hint. A random sketch simultaneously certifies the residuals of all hints. We prove two lower bounds using only two-sparse parameters: a robustness-consistency obstruction of order dT and a perfect-hint search cost of order sqrt(MT) for 2 <= M <= d. These match the polynomial dependence of the upper bound at the stated sparse robustness level in the nontrivial horizon regime. The dense specialization improves the previously established M^(2/3)*sqrt(T) multiple-hint upper bound to sqrt(MT), up to logarithms.
+
+Source entry point: main.tex
+Suggested compiler: pdfLaTeX
+Bibliography: references.bib and matching main.bbl included
+Figures: figures/rate_comparison.pdf
