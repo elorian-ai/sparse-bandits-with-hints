@@ -3,7 +3,7 @@ PDF = main.pdf
 .PHONY: all clean arxiv
 all: $(PDF)
 
-$(PDF): main.tex references.bib $(wildcard sections/*.tex) figures/rate_comparison.pdf
+$(PDF): main.tex preamble.tex references.bib $(wildcard sections/*.tex) $(wildcard appendices/*.tex) figures/rate_comparison.pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 figures/rate_comparison.pdf: scripts/plot_rates.py

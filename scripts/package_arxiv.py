@@ -7,8 +7,9 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "dist"
 DEST.mkdir(exist_ok=True)
-files = [ROOT / "main.tex", ROOT / "main.bbl", ROOT / "references.bib"]
+files = [ROOT / "main.tex", ROOT / "preamble.tex", ROOT / "main.bbl", ROOT / "references.bib"]
 files += sorted((ROOT / "sections").glob("*.tex"))
+files += sorted((ROOT / "appendices").glob("*.tex"))
 files += [ROOT / "figures" / "rate_comparison.pdf"]
 for file in files:
     if not file.is_file():

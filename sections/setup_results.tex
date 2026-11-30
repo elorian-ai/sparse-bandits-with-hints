@@ -44,43 +44,59 @@ Consequently, \eqref{eq:intro-main} holds with coefficient exactly one on $T\Del
 \end{theorem}
 
 \begin{proof}
-Normalize nonzero hints and add their negatives, obtaining a symmetric unit set $\mathcal H$ of size $m\leq2M$; use an arbitrary antipodal pair if all hints are zero. The best reward in this expanded set is at least the original best reward. Use the reduction of Theorem~\ref{thm:upper-shared-probe} with the UCB selector of Lemma~\ref{lem:upper-ucb} and a sparse fallback from \citet{abbasi2012sparse}. Choose a deterministic valid fallback budget $F$ with $F\geq\sqrt{sdT}$ and $F=\widetilde O(\sqrt{sdT})$, inflating the budget if necessary. Substitution gives \eqref{eq:main-robust} and \eqref{eq:main-hinted} for the expanded hint set. The latter bound transfers to $\mathcal H_0$ because its comparator reward can only be smaller. Finally $0\leq R_T\leq2T$ pathwise.
+Normalize nonzero hints and add their negatives, using an arbitrary antipodal pair if all hints are zero. This at most doubles the number of hints and cannot decrease the best comparator reward. Apply the shared-validation construction of Appendix~\ref{app:upper-proofs} with its UCB selector and the sparse fallback of \citet{abbasi2012sparse}. Corollary~\ref{cor:upper-sparse-fallback} gives both bounds. Finally, $0\leq R_T\leq2T$ pathwise.
 \end{proof}
 
 The theorem uses a known sparsity upper bound to choose the fallback budget. No minimum nonzero coordinate magnitude, support-recovery guarantee, or correctness promise for any hint is assumed.
 
 \subsection{The robustness--consistency tradeoff}
 
-The main theorem is one point in a larger family. If a fallback budget is deliberately increased to
-\[
- F=\widetilde\Theta(b\sqrt T),\qquad
- \sqrt{sd}\leq b\leq d,
-\]
-then the same construction yields
-\begin{equation}
- R_T=\widetilde O(b\sqrt T),\qquad
- R_{T,\mathcal H_0}
-   =\widetilde O\left(\left(\sqrt M+\frac db\right)\sqrt T\right).
- \label{eq:budget-family}
-\end{equation}
-Here the notation means that the chosen deterministic budget is at least $b\sqrt T$ and at most that quantity times the required logarithmic factors. It is not an inversion of an upper bound on $F$.
+The only additional tuning parameter in the main result is a robustness multiplier $\rho$, chosen before interaction. It specifies how much larger a worst-case guarantee the learner accepts in exchange for improved regret when the hints are accurate.
 
-In the meaningful sublinear regime, the lower bounds in Section~\ref{sec:lower-bounds} show that this tradeoff cannot be improved in polynomial order for $1\leq M\leq d$. Specifically, if an algorithm has worst-case expected regret at most $W$ over $\Theta_s(c)$ and all such hint lists, its largest expected regret on perfectly hinted instances must satisfy
+\begin{theorem}[The sparsity--hint tradeoff]
+\label{thm:rho-tradeoff}
+Fix $1\leq\rho\leq\sqrt{d/s}$ and $\delta\in(0,1)$. Under the model above, there is an algorithm that satisfies, with probability at least $1-\delta$, simultaneously
+\begin{align}
+ R_T&=\widetilde O\!\left(\rho\sqrt{sdT}\right),
+ \label{eq:rho-robust}\\
+ R_{T,\mathcal H_0}
+   &=\widetilde O\!\left(\sqrt{MT}+\frac1\rho\sqrt{\frac{dT}{s}}\right).
+ \label{eq:budget-family}
+\end{align}
+Equivalently, total regret is bounded by
+\[
+ R_T\leq\min\left\{
+ \widetilde O(\rho\sqrt{sdT}),\quad
+ T\Delta_{\mathcal H_0}
+ +\widetilde O\!\left(\sqrt{MT}+\frac1\rho\sqrt{\frac{dT}{s}}\right)
+ \right\}.
+\]
+Every total-regret bound can also be capped by $2T$.
+\end{theorem}
+
+\begin{proof}
+In the construction of Appendix~\ref{app:upper-proofs}, inflate a valid sparse fallback budget, padded to be at least $\sqrt{sdT}$, by $\rho$. The same fallback remains valid, and Theorem~\ref{thm:upper-shared-probe} increases the total-regret bound by at most this factor. Its validation term is inversely proportional to the chosen budget and is therefore at most $\rho^{-1}\sqrt{dT/s}$ up to constants and logarithms; the UCB selection term remains $\widetilde O(\sqrt{MT})$. The regret identity supplies the last display.
+\end{proof}
+
+At $\rho=1$, this is Theorem~\ref{thm:main-sparse}. At $\rho=\sqrt{d/s}$, it gives the dense robustness level $\widetilde O(d\sqrt T)$ together with best-hint regret $\widetilde O(\sqrt{MT})$. Increasing $\rho$ reduces only the validation cost; the worst-case cost of selecting among $M$ hints remains. These are guarantees for one algorithm family, with no change of estimation method across the tradeoff. The value of $\rho$ is selected before interaction; the theorem does not assert automatic adaptation to the best value in hindsight.
+
+The lower bounds in Section~\ref{sec:lower-bounds} match this tradeoff in polynomial order for $2\leq s\leq d$, $1\leq M\leq d$, and a sufficiently sublinear robustness guarantee. If the expected worst-case regret is at most $W$ and the largest expected regret on perfectly hinted instances is $G$, they imply
 \begin{equation}
- C+1\gtrsim \frac{(d-1)T}{W},
- \qquad
- C\gtrsim\min\{T,\sqrt{\min\{M-1,d-1\}T}\}.
+ G+1\gtrsim\frac{(d-1)T}{W},\qquad
+ G\gtrsim\min\{T,\sqrt{\min\{M-1,d-1\}T}\}.
  \label{eq:main-lower-summary}
 \end{equation}
-The first statement requires $s\geq2$ and $W$ smaller than a universal constant times $T$. The second is vacuous when $M=1$ and holds even under a promise that a hint is optimal. For $W=\widetilde O(\sqrt{sdT})$, these imply the necessary overhead
+The first inequality requires $W<T/512$. The second vanishes for $M=1$ and holds even when a hint is promised to be optimal. Substituting $W=\widetilde O(\rho\sqrt{sdT})$ gives the necessary perfect-hint cost
 \[
- \widetilde\Omega\left(\max\{\sqrt{MT},\sqrt{dT/s}\}\right)
+ \widetilde\Omega\!\left(
+ \max\left\{\sqrt{MT},\frac1\rho\sqrt{\frac{dT}{s}}\right\}
+ \right)
 \]
-when $2\leq M\leq d$; for $M=1$ the first inequality supplies the needed rate. The sum in the upper bound is at most twice the corresponding maximum, so logarithmic factors are the only remaining rate gap at this robustness level.
+for $2\leq M\leq d$ and $T\geq M-1$. For $M=1$, the validation bound alone gives the matching rate in the displayed range of $\rho$. The sum in the upper bound and the maximum in the lower bound differ by at most a factor of two, apart from the stated logarithms and saturation conditions.
 
 \subsection{Two regimes in the number of hints}
 
-At the standard sparse budget, the transition occurs at $M\asymp d/s$:
+At $\rho=1$, the transition occurs at $M\asymp d/s$:
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -98,7 +114,7 @@ For a single hint, the ratio between the robust scale $\sqrt{sdT}$ and the best 
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.96\linewidth]{figures/rate_comparison.pdf}
- \caption{Polynomial rate scalings at the sparse robustness budget, with $d=1024$. The solid curves show $\min\{\sqrt{sd},\sqrt M+\sqrt{d/s}\}$ and the dashed curves show $\max\{\sqrt M,\sqrt{d/s}\}$, both after dividing regret by $\sqrt T$. Logarithms and theorem constants are omitted. These are analytical rate illustrations, not simulated regret or finite-sample confidence bounds. The transition between validation and selection is at $M\asymp d/s$.}
+ \caption{Polynomial rate scalings at $\rho=1$, with $d=1024$. The solid curves show $\min\{\sqrt{sd},\sqrt M+\sqrt{d/s}\}$ and the dashed curves show $\max\{\sqrt M,\sqrt{d/s}\}$, both after dividing regret by $\sqrt T$. Logarithms and theorem constants are omitted. These are analytical rate illustrations, not simulated regret or finite-sample confidence bounds. The transition between validation and selection is at $M\asymp d/s$.}
  \label{fig:rate-comparison}
 \end{figure}
 \FloatBarrier

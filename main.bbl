@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -40,6 +40,13 @@ Peter Auer, Nicol{\`o} Cesa-Bianchi, and Paul Fischer.
 \newblock \doi{10.1023/A:1013689704352}.
 \newblock URL \url{https://doi.org/10.1023/A:1013689704352}.
 
+\bibitem[Bergstra and Bengio(2012)]{bergstra2012random}
+James Bergstra and Yoshua Bengio.
+\newblock Random search for hyper-parameter optimization.
+\newblock \emph{Journal of Machine Learning Research}, 13\penalty0
+  (10):\penalty0 281--305, 2012.
+\newblock URL \url{https://www.jmlr.org/papers/v13/bergstra12a.html}.
+
 \bibitem[Bhaskara et~al.(2023)Bhaskara, Cutkosky, Kumar, and
   Purohit]{bhaskara2023queries}
 Aditya Bhaskara, Ashok Cutkosky, Ravi Kumar, and Manish Purohit.
@@ -66,6 +73,16 @@ Ashok Cutkosky, Chris Dann, Abhimanyu Das, and Qiuyi Zhang.
   Algorithmic Learning Theory}, volume 167 of \emph{Proceedings of Machine
   Learning Research}, pages 282--318. PMLR, 2022.
 \newblock URL \url{https://proceedings.mlr.press/v167/cutkosky22a.html}.
+
+\bibitem[Feurer et~al.(2015)Feurer, Springenberg, and
+  Hutter]{feurer2015initializing}
+Matthias Feurer, Jost~Tobias Springenberg, and Frank Hutter.
+\newblock Initializing {Bayesian} hyperparameter optimization via
+  meta-learning.
+\newblock In \emph{Proceedings of the Twenty-Ninth AAAI Conference on
+  Artificial Intelligence}, pages 1128--1135, 2015.
+\newblock URL
+  \url{https://cdn.aaai.org/ojs/9354/9354-13-12882-1-2-20201228.pdf}.
 
 \bibitem[Jang et~al.(2026)Jang, Tran, and Cesa-Bianchi]{jang2026fixedsupport}
 Kyoungseok Jang, Nam~Phuong Tran, and Nicol{\`o} Cesa-Bianchi.

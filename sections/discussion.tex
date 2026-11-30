@@ -1,8 +1,11 @@
 \section{Interpretation and scope}
 \label{sec:discussion}
 
+\paragraph{Interpreting the hyperparameter-tuning motivation.}
+The model treats initial configurations as suggestions whose quality must be tested on the current task. The sparse vector describes their unknown coordinate-wise reward sensitivities, while the hint vectors can be dense. Cumulative regret measures the cost of evaluating inferior configurations. In the present linear model on a convex action ball, the average queried action is also a feasible recommendation, and its reward gap is exactly $R_T/T$. This gives a recommendation interpretation within the model; nonlinear, categorical, and conditional hyperparameter spaces require additional modeling arguments.
+
 \paragraph{Known support changes the verification dimension.}
-Suppose a set $S\subseteq[d]$ containing the support is supplied and has size $k$. Actions outside this subspace do not improve reward. Project each hint onto $S$, normalize its projection, and add the negative; the best resulting reward is at least the original best-hint reward. Run the entire reduction in dimension $k$ with a dense fallback $F=\widetilde\Theta(k\sqrt T)$. The resulting guarantee is
+Suppose a set $S\subseteq[d]$ containing the support is supplied and has size $k$. Actions outside this subspace do not improve reward. Project each hint onto $S$, normalize its projection, and add the negative; the best resulting reward is at least the original best-hint reward. Run the entire reduction in dimension $k$ with a dense fallback whose regret guarantee is $\widetilde O(k\sqrt T)$. The resulting guarantee is
 \[
  R_T\leq\min\left\{\widetilde O(k\sqrt T),\quad
  T\Delta_{\mathcal H_0}+\widetilde O(\sqrt{MT}+\sqrt T)\right\}.
@@ -10,7 +13,7 @@ Suppose a set $S\subseteq[d]$ containing the support is supplied and has size $k
 In particular, a known support of size $s$ restores a dimension-free single-hint overhead. Sparse hints alone do not provide this guarantee: if all hints are inaccurate, their support union may omit a relevant coordinate.
 
 \paragraph{Hint geometry can reduce selection cost.}
-The reduction accepts any selector satisfying its conditional-noise, prefix-regret interface. If the hints span a subspace of rank $k$, a linear-bandit selector can exploit that structure. Standard OFUL gives $\widetilde O(k\sqrt T)$, and finite-action elimination gives a bound of order $\sqrt{kT\log(MT)}$ in the exact linear model \citep{abbasi2011oful,lattimore2020features}. These can replace the finite-arm selection term after supplying the corresponding confidence parameters. The $dT/F$ validation term still depends on the ambient space: a rank-one hint list already appears in the sparse Pareto lower bound.
+The reduction accepts any selector satisfying its conditional-noise, prefix-regret interface. If the hints span a subspace of rank $k$, a linear-bandit selector can exploit that structure. Standard OFUL gives $\widetilde O(k\sqrt T)$, and finite-action elimination gives a bound of order $\sqrt{kT\log(MT)}$ in the exact linear model \citep{abbasi2011oful,lattimore2020features}. The core theorem uses UCB throughout; these geometric refinements are separate extensions that require the corresponding confidence parameters. The validation cost $\rho^{-1}\sqrt{dT/s}$ still reflects the ambient space: a rank-one hint list already appears in the sparse Pareto lower bound.
 
 \paragraph{The signal norm is bounded, not supplied exactly.}
 The lower constructions keep $\|\theta\|_2$ between $1/2$ and $1$ but vary its value across alternatives. If the exact norm $r$ is known, direct observations at a hint estimate its gap $r-\theta^\top h$, and our lower construction does not apply. The algorithm itself does not need the lower norm bound $c$, but its robustness analysis uses it. A guarantee uniform down to $r=0$ requires a separate norm-adaptive argument.
@@ -22,7 +25,7 @@ The robustness lower bound uses two nonzero coordinates, so it establishes no co
 The upper reduction permits any finite $M$, and can ignore the hints when their selection budget exceeds the fallback budget. Our search lower bound saturates in dimension and matches the $\sqrt M$ dependence only for $M\leq d$. For larger collections, their geometry may matter more than their cardinality. The capped upper bound is valid there, but does not characterize a sharp frontier.
 
 \paragraph{Statistical and computational guarantees.}
-The projection test requires $O(mK)$ arithmetic operations per evaluation after the projected hints have been precomputed, and only $K$ running scalar projection means. The paired observations use two ordinary bandit rounds and no additional feedback. The sparse fallback is used through an established regret guarantee; its general confidence-set implementation can be computationally demanding. A computationally efficient algorithm with identical statistical guarantees is a separate question. No empirical performance claim is made in this paper.
+After the projected hints have been precomputed, the projection test requires $O(M\log(M/\delta))$ arithmetic operations per evaluation and $O(\log(M/\delta))$ running scalar projection means. The paired observations use two ordinary bandit rounds and no additional feedback. The sparse fallback is used through an established regret guarantee; its general confidence-set implementation can be computationally demanding. A computationally efficient algorithm with identical statistical guarantees is a separate question. No empirical performance claim is made in this paper.
 
 \paragraph{Further questions.}
 The reduction isolates three quantities: the regret of selecting among hints, the cost of validation, and the fallback budget. This separation suggests studying sparsity adaptation when $s$ is unknown, computationally efficient sparse fallbacks, and geometric complexity measures for large hint collections. Each requires an additional argument beyond the exact-sparse, fixed-signal theorem proved here.

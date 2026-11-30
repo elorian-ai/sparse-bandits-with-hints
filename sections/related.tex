@@ -1,6 +1,9 @@
 \section{Related work}
 \label{sec:related}
 
+\paragraph{Warm starts and effective dimension in hyperparameter optimization.}
+\citet{feurer2015initializing} initialize Bayesian optimization with configurations successful on related datasets. \citet{bergstra2012random} document task-dependent low effective dimension in their hyperparameter experiments. These motivate our combination of several candidate configurations and an unknown active coordinate set. Our analysis formalizes an exact sparse linear model with initial action hints; the cited empirical findings do not themselves assert that model's assumptions.
+
 \paragraph{Initial action hints.}
 \citet{cutkosky2022hints} introduced the stochastic linear-bandit problem with an initial suggested action on the Euclidean ball. Their single-hint algorithm achieves $\widetilde{O}(\sqrt{T})$ regret relative to the hint while retaining $\widetilde{O}(d\sqrt{T})$ worst-case regret, subject to a lower bound on the signal norm. They also characterize a single-hint tradeoff with product of order $dT$. For multiple hints, their Lemmas~14--15 give $\widetilde{O}(M^{2/3}\sqrt{T})$ regret relative to the best hint and $\widetilde{O}(d\sqrt{T})$ total regret, assuming a signal norm bounded above and below by positive constants and a symmetrized hint collection of size at most $d$. The multiple-hint exponent is an upper bound; that work does not prove its optimality for learners allowed to play the entire ball. Its validation procedure uses separate perturbation estimates for different hints.
 

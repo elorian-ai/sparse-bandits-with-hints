@@ -1,0 +1,183 @@
+\section{Proofs of the lower bounds}
+\label{app:lower-proofs}
+
+This appendix gives the detailed proofs for Section~\ref{sec:lower-bounds}. The hint list is held fixed in each comparison of statistical experiments, and actions may range over the full unit ball.
+
+\subsection{Regret geometry and Gaussian change of measure}
+\label{app:lower-geometry-kl}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lb-geometry-kl}]
+For the first assertion, use
+\[
+ r-\langle\theta,x_t\rangle
+ =\frac r2\left(\|x_t-v\|_2^2+1-\|x_t\|_2^2\right)
+ \ge\frac r2\|x_t-v\|_2^2
+\]
+and then convexity of the squared norm.  For the second assertion, condition
+on the history and the current action.  The conditional observation laws
+are unit-variance Gaussians, whose relative entropy is half the squared
+difference of their means.  The action-selection kernels and the
+distribution of internal randomness are the same under both parameters,
+so their contributions cancel in the relative-entropy chain rule.
+\end{proof}
+
+\subsection{The two-sparse validation obstruction}
+\label{app:lower-sparse-pareto}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lb-sparse-pareto}]
+Abbreviate the base-instance law by $P_0$.  Under $\theta_0$,
+\[
+ H=\frac12\mathbb E_0\sum_{t=1}^T(1-x_{t1}).
+\]
+For every feasible action,
+\[
+ \sum_{i=2}^d x_{ti}^2
+ \le 1-x_{t1}^2
+ \le 2(1-x_{t1}).
+\]
+Consequently,
+\begin{equation}
+\label{eq:lb-base-energy}
+ \sum_{i=2}^d\mathbb E_0\sum_{t=1}^T x_{ti}^2\le 4H.
+\end{equation}
+Choose an index $i\in\{2,\ldots,d\}$ such that
+\[
+ \mathbb E_0\sum_{t=1}^T x_{ti}^2\le\frac{4H}{d-1}.
+\]
+Define
+\[
+ \varepsilon^2
+   =\frac1{64}\min\left\{1,\frac{d-1}{H+1}\right\},
+ \qquad
+ \theta_\pm=\tfrac12 e_1\pm\varepsilon e_i,
+ \qquad
+ r=\sqrt{\tfrac14+\varepsilon^2}.
+\]
+Both alternatives belong to $\mathcal P_2$.  The hint list is unchanged
+between the base instance and the alternatives.  By
+\eqref{eq:lb-gaussian-kl},
+\[
+ \operatorname{KL}(P_0\,\|\,P_\pm)
+  =\frac{\varepsilon^2}{2}
+        \mathbb E_0\sum_{t=1}^T x_{ti}^2
+  \le\frac{2\varepsilon^2H}{d-1}
+  \le\frac1{32}.
+\]
+Pinsker's inequality gives
+$\operatorname{TV}(P_0,P_\pm)\le 1/8$ and hence
+$\operatorname{TV}(P_+,P_-)\le 1/4$.
+
+Consider the event $E=\{\overline x_i\ge0\}$.  Equation
+\eqref{eq:lb-regret-geometry} implies
+\[
+ R_T^\pi(\theta_+;\mathcal H)
+ \ge\frac{T\varepsilon^2}{2r}P_+(E^c),
+ \qquad
+ R_T^\pi(\theta_-;\mathcal H)
+ \ge\frac{T\varepsilon^2}{2r}P_-(E).
+\]
+For any event, the sum of these two testing-error probabilities is at least
+$1-\operatorname{TV}(P_+,P_-)$.  Therefore
+\[
+ \max_{\sigma\in\{-,+\}}R_T^\pi(\theta_\sigma;\mathcal H)
+ \ge\frac{3T\varepsilon^2}{16r}
+ \ge\frac{3T}{1024}
+       \min\left\{1,\frac{d-1}{H+1}\right\},
+\]
+where $r\le1$ was used in the last step.  This proves
+\eqref{eq:lb-pareto-saturated} with the weaker displayed constant.
+If $W<T/512$, the minimum in that equation cannot equal one, and
+rearrangement proves \eqref{eq:lb-pareto-product}.
+\end{proof}
+
+\subsection{Searching among perfect candidate hints}
+\label{app:lower-hint-search}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lb-hint-search}]
+Set
+\[
+ \varepsilon^2=\frac1{16}\min\{1,\sqrt{n/T}\},
+ \qquad
+ r=\sqrt{\tfrac14+\varepsilon^2},
+ \qquad
+ b=T\varepsilon^2.
+\]
+Take the parameters and hints
+\begin{align*}
+ \theta_0&=\tfrac12 e_1,
+ &h_0&=e_1,\\
+ \theta_i&=\tfrac12 e_1+\varepsilon e_i,
+ &h_i&=\theta_i/r,
+ && i=2,\ldots,n+1.
+\end{align*}
+Let $\Theta_{\mathcal H}$ be this $(n+1)$-element parameter family and
+$\mathcal H=\{h_0,h_2,\ldots,h_{n+1}\}$.  All these objects are fixed
+before the policy is chosen.  The same list is supplied for every
+parameter in the family.  The first two assertions follow immediately,
+and $1/2\le\|\theta_i\|_2\le\sqrt{5}/4<1$.
+
+Fix a policy and let $H_0=R_T^\pi(\theta_0;\mathcal H)$.  If
+$H_0\ge b/64$, the required bound already holds.  Otherwise, the
+base-energy argument \eqref{eq:lb-base-energy}, restricted to the $n$
+candidate coordinates, supplies an index $i\in\{2,\ldots,n+1\}$ such
+that
+\begin{equation}
+\label{eq:lb-search-energy}
+  \mathbb E_0\sum_{t=1}^T x_{ti}^2
+  \le\frac{4H_0}{n}<\frac{b}{16n}.
+\end{equation}
+Let $E=\{\overline x_i\ge\varepsilon/(2r)\}$.  Markov's inequality
+and $\overline x_i^2\le T^{-1}\sum_t x_{ti}^2$ give
+\[
+ P_0(E)
+ \le\frac{4r^2}{\varepsilon^2}\mathbb E_0\overline x_i^2
+ \le\frac{4r^2}{T\varepsilon^2}
+           \mathbb E_0\sum_{t=1}^T x_{ti}^2
+ <\frac{r^2}{4n}\le\frac14.
+\]
+On the other hand, by \eqref{eq:lb-gaussian-kl} and
+\eqref{eq:lb-search-energy},
+\[
+ \operatorname{KL}(P_0\,\|\,P_i)
+ \le\frac{\varepsilon^2b}{32n}
+ =\frac{T\varepsilon^4}{32n}
+ \le\frac1{8192}.
+\]
+Pinsker's inequality thus gives
+$\operatorname{TV}(P_0,P_i)\le1/128$, and consequently
+\[
+ P_i(E^c)\ge1-\frac14-\frac1{128}=\frac{95}{128}.
+\]
+Under $\theta_i$, the optimal action has $i$th coordinate
+$\varepsilon/r$.  Equation \eqref{eq:lb-regret-geometry} now yields
+\[
+ R_T^\pi(\theta_i;\mathcal H)
+ \ge\frac{rT}{2}\frac{\varepsilon^2}{4r^2}P_i(E^c)
+ \ge\frac{95b}{1024}
+ >\frac b{64},
+\]
+where $r\le1$ was used.  In both cases the maximum regret over the fixed
+family is at least
+\[
+ \frac b{64}
+ =\frac1{1024}\min\{T,\sqrt{nT}\},
+\]
+as claimed.  The argument applies to an arbitrary common policy kernel,
+so providing the family itself does not change the conclusion.
+\end{proof}
+
+\subsection{Combining the two necessary costs}
+\label{app:lower-combined}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lb-combined}]
+At $\theta_0=e_1/2$, every list containing $e_1$ has zero hint gap, so
+$H=R_T^\pi(\theta_0;\mathcal H)\le G$.  Theorem~\ref{thm:lb-sparse-pareto}
+and the robustness guarantee imply
+$(H+1)W\ge(d-1)T/512$, proving
+\eqref{eq:lb-consistency-validation}.  For
+\eqref{eq:lb-consistency-search}, apply
+Theorem~\ref{thm:lb-hint-search}.  Its family lies in $\Theta_s(c)$ and
+has zero hint gap, so both upper bounds in
+\eqref{eq:lb-uniform-guarantees} apply directly to ordinary regret.
+The search list contains $e_1$, which also permits the first application.
+\end{proof}
