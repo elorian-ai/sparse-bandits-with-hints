@@ -1,0 +1,27 @@
+\section{A shared-validation algorithm}
+\label{sec:shared-probe-upper}
+
+The tradeoff in Theorem~\ref{thm:rho-tradeoff} is achieved by one construction: a UCB learner selects among the hints, shared perturbed observations validate the entire collection, and a single sparse linear-bandit fallback is available if the hints are certified to be poor. The choice of $\rho$ changes the perturbation size and the switching threshold. It does not change the two learning methods used by the construction. Appendix~\ref{app:upper-proofs} gives the full algorithm, constants, confidence events, and proofs.
+
+\subsection{One pair of observations serves two purposes}
+
+First normalize every nonzero hint and add its negative. This at most doubles the number of hints and can only improve the best comparator reward. Suppose the hint learner selects a unit vector $h$, and let $g$ be a unit probing direction. For a small perturbation size $\varepsilon$, play
+\[
+ x_+=\frac{h+\varepsilon g}{\|h+\varepsilon g\|_2},\qquad
+ x_-=\frac{h-\varepsilon g}{\|h-\varepsilon g\|_2}.
+\]
+Both actions are chosen before either observation is seen. A norm-weighted sum of their rewards is an unbiased observation of $\theta^\top h$, which is passed to UCB. A norm-weighted difference is an unbiased observation of $\theta^\top g$. The latter quantity is the same regardless of the selected hint, so these observations can be pooled across the entire run. Lemma~\ref{lem:upper-paired-probes} proves the identities and the conditional noise bounds.
+
+The regret cost of this pair, relative to playing $h$ twice, is at most a constant times $\varepsilon^2$. This quadratic cost is what makes validation possible within the claimed best-hint regret budget.
+
+\subsection{A common sketch validates every hint}
+
+Draw a small collection of random directions once, before interaction, and cycle through them. The pooled difference observations estimate one random projection of $\theta$. Distances from this estimate to the projected hint lines test all hints simultaneously. Because the set of hints is fixed before the directions are drawn, the number of projection coordinates needs to grow only logarithmically with the number of hints and the inverse failure probability.
+
+The projection preserves each plane spanned by $\theta$ and a hint. Together with the signal-norm assumption, this relates distance to the closest hint line to the best-hint reward gap. Lemmas~\ref{lem:upper-plane-embedding} and~\ref{lem:upper-sketch-confidence} give the simultaneous embedding and confidence statements. The measurements remain valid while UCB chooses hints adaptively; no independence between the two observations formed from a pair is required.
+
+\subsection{One safe switch controls the tradeoff}
+
+During at most the first half of the horizon, the algorithm tests whether the gap of the entire hint collection is large enough to justify switching to a fresh sparse fallback. A switch occurs only when a lower confidence bound certifies that the fallback's worst-case regret allowance can be offset by its advantage over the hints during the remaining rounds. If no switch is triggered by the end of this phase, the algorithm stops perturbing and continues the same hint learner on unperturbed actions. Boundary cases with short horizons or oversized budgets are handled explicitly in Appendix~\ref{app:upper-proofs}.
+
+There are two contributions to the hinted guarantee. UCB pays $\widetilde O(\sqrt{MT})$ for selecting among the hints. The perturbation cost and the decision to retain or reject the hint collection are balanced by the chosen robustness multiplier, giving the validation contribution $\widetilde O(\rho^{-1}\sqrt{dT/s})$. The stopping rule ensures that switching cannot add a positive hinted-regret contribution on the confidence event. This preserves coefficient one on $T\Delta_{\mathcal H_0}$ in the total-regret statement. The exact argument is Theorem~\ref{thm:upper-shared-probe}.

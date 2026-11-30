@@ -1,0 +1,17 @@
+{
+  "main.tex": "676b93aefe23ee07131906eaffb287cfe42f7820f8fb5433fe06cbb9863d1c6d",
+  "preamble.tex": "4da532bde55b338fd39bd8adbbb12894d1d7dbd193f128bc40d90db83e640ff4",
+  "main.bbl": "593b64aec2e9ba221a70d8c7ff800443bb308144d4e32ddf44333f3ac972b954",
+  "references.bib": "b474c236c4d9e8d82893c285817d96ef0b5ee85367a17a8c996a4df85a7a09d3",
+  "sections/abstract.tex": "9616e2fc29c9105dc43111c577248704a443fcfad23bd3ac55d1c2bf48d9a48f",
+  "sections/discussion.tex": "75800ccd8666a3ebb39c88fd3540f7952480caa872cae078757e16df8ac1125d",
+  "sections/introduction.tex": "4b642d639c5cf6570a88a0bf2c63757a16353f8bb91e40b38508142282c1dde1",
+  "sections/lower.tex": "2e8aa36370243e6a6f1e99acc464c607d08aeae785f6a3873b29dc9bc0edca45",
+  "sections/references.tex": "a90b474e26633cce4abe356432d1c0643a8303a401776aae4661c6cc0cf8c697",
+  "sections/related.tex": "75f4fac4865c08dda5124a33718a7cfa50d8c0291fea3d259d9c8056d5ab1fdd",
+  "sections/setup_results.tex": "3b66ee83bae08a7f254079861a45c41e2f8986a5e390e521ec6abf687aceaee4",
+  "sections/upper.tex": "61536ca71d6bd639bc72191bf6b235a36859c58e249aaa1b95a9d588906f64ef",
+  "appendices/lower_proofs.tex": "8269f8b90474252134c130986da8077f1f4d7fdb066c2538305b6e4d5b245529",
+  "appendices/upper_proofs.tex": "3fc56d9c14bea2a2ffed148e8363cba476ff6a10bd59e812952a4cb488afba92",
+  "figures/rate_comparison.pdf": "d1f0316d08f9ec88688d530e9f868edafe33f05f4ee6d83f26fe0b7bf3527267"
+}

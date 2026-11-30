@@ -1,0 +1,18 @@
+Title: Shared Validation for Sparse Linear Bandits with Multiple Hints
+
+Working author line: Richard Zhang
+Date: November 30, 2026
+Comments: 24 pages, 1 figure, 2 appendices.
+Suggested primary category: cs.LG
+Possible cross-list: stat.ML
+Status: Research draft; not submitted to arXiv.
+License: To be selected by the author during submission.
+Affiliation, coauthors, acknowledgments, and preferred author spelling: confirm before submission.
+
+Abstract:
+Motivated by hyperparameter optimization with multiple promising starting configurations and a small set of influential coordinates, we study stochastic linear bandits on the Euclidean unit ball with scalar additive noise, an unknown parameter having at most s nonzero coordinates, and M initial action hints. The support is unknown, and the parameter norm is unknown but bounded above and below by positive constants. We construct a shared-validation reduction that separates selection among hints from certification of their quality. For every robustness multiplier 1 <= rho <= sqrt(d/s), one algorithm achieves total regret O-tilde(rho*sqrt(sdT)) and regret O-tilde(sqrt(MT)+sqrt(dT/s)/rho) relative to the best supplied hint. The choice rho=1 retains the standard sparse regret guarantee; larger rho permits a larger worst-case bound in exchange for a smaller validation cost. Paired normalized perturbations provide both an unbiased hint reward and a projection of the parameter shared across every hint. A random sketch simultaneously certifies the residuals of all hints. Two lower bounds use only two-sparse parameters: a robustness-consistency obstruction of order dT and a perfect-hint search cost of order sqrt(MT) for 2 <= M <= d. These match the polynomial dependence throughout this robustness range for 2 <= s <= d and 1 <= M <= d in the nontrivial horizon regime. The dense specialization improves the previously established M^(2/3)*sqrt(T) multiple-hint upper bound to sqrt(MT), up to logarithms.
+
+Source entry point: main.tex
+Suggested compiler: pdfLaTeX
+Bibliography: references.bib and matching main.bbl included
+Figures: figures/rate_comparison.pdf

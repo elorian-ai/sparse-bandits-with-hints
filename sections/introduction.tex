@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:intro}
+
+\paragraph{Motivation: promising configurations and a few influential hyperparameters.}
+Hyperparameter optimization can begin with several candidate settings: configurations retained from previous experiments, successful defaults, or settings that performed well on related tasks. The optimizer would like to exploit these starting points while continuing to search when their apparent promise does not transfer. Meta-learning methods explicitly use configurations from similar datasets to initialize Bayesian hyperparameter optimization \citep{feurer2015initializing}.
+
+At the same time, the number of available hyperparameters can greatly exceed the number that materially influence performance on a particular task. In their neural-network experiments, \citet{bergstra2012random} found that a small subset of hyperparameters often dominated validation performance, while the influential coordinates differed across datasets. This motivates exploiting a small, unknown set of relevant coordinates together with a collection of promising configurations.
+
+We study a stylized local model of this situation. The $d$ coordinates represent normalized continuous hyperparameters in a Euclidean search region; the $M$ proposed configurations are initial action hints; and the unknown reward-sensitivity vector has at most $s$ nonzero coordinates. Sparsity concerns which hyperparameters affect the modeled reward, not which coordinates are nonzero in a supplied configuration. The hints themselves may be dense. The exact sparse linear response and additive-noise assumptions isolate the information costs of selecting a useful starting point and checking for an overlooked influential coordinate. They are a deliberate idealization of hyperparameter tuning; extending the guarantees to a nonlinear response requires a separate approximation argument.
+
+We investigate these questions for the Euclidean unit ball under scalar additive observation noise. The parameter has at most $s$ nonzero coordinates in a fixed, known coordinate system, while its support is unknown. The learner receives $M$ proposed actions before interaction. We require one algorithm to achieve a uniform regret guarantee over the sparse parameter class and a smaller regret relative to the best hint when the supplied information is useful.
+
+The dense initial-hint problem was introduced by \citet{cutkosky2022hints}. Their multiple-hint algorithm has regret $\widetilde O(M^{2/3}\sqrt T)$ against the best hint while retaining $\widetilde O(d\sqrt T)$ worst-case regret. A direct attempt to combine such a result with sparse estimation misses an information cost: certifying that a hint is correct may require checking a weak component on any one of the ambient coordinates. In fact, the relevant robustness obstruction can already be witnessed by parameters with two nonzero entries.
+
+Our algorithm addresses the multiple-hint cost through shared measurements. If $h$ is a currently selected hint and $g$ is a probing direction, two normalized actions proportional to $h+\varepsilon g$ and $h-\varepsilon g$ produce two linear observations. Their sum estimates the reward of $h$; their difference estimates the projection $\theta^\top g$, independently of which hint was selected. The regret cost of this pair is quadratic in $\varepsilon$. By cycling through a small collection of random directions, we accumulate one common sketch of $\theta$ that validates all the hints simultaneously.
+
+\paragraph{Contributions.}
+First, we give one algorithm family indexed by a deterministic robustness multiplier $\rho\in[1,\sqrt{d/s}]$. Its total regret is $\widetilde O(\rho\sqrt{sdT})$ and its regret against the best hint is $\widetilde O(\sqrt{MT}+\rho^{-1}\sqrt{dT/s})$. The same hint selector and sparse fallback are used throughout this tradeoff. The proof gives explicit confidence radii and a stopping rule that preserves coefficient one on the best-hint approximation penalty. At $\rho=1$, the unknown-support guarantee is
+\begin{equation}
+ R_T\leq\min\left\{
+ \widetilde O(\sqrt{sdT}),\quad
+ T\Delta_{\cH}+\widetilde O\bigl((\sqrt M+\sqrt{d/s})\sqrt T\bigr)
+ \right\}.
+ \label{eq:intro-main}
+\end{equation}
+Second, we prove finite-time lower bounds for both terms in the hinted overhead. One bounds the regret at a perfectly hinted instance in terms of uniform robustness; the other remains valid even if one supplied hint is promised to be optimal and the learner may act anywhere in the ball. Both constructions use at most two nonzero coordinates per parameter.
+
+\paragraph{What the optimality statement means.}
+Our result characterizes the hinted overhead across a prescribed robustness--consistency tradeoff. It does not require a new proof that the chosen sparse fallback is minimax optimal in every fixed-norm or short-horizon subclass. Matching polynomial rates are asserted for $2\leq s\leq d$, $1\leq M\leq d$, and a sublinear robustness budget. We state the saturation terms and the exceptional one-sparse and one-hint promise cases explicitly. The paper concerns exact sparsity throughout.
+
+\paragraph{Organization.}
+Section~\ref{sec:related} places the results in context. Section~\ref{sec:setup-results} gives the model and main consequences. Section~\ref{sec:shared-probe-upper} explains the algorithm, and Section~\ref{sec:lower-bounds} states the lower bounds and their implications. Section~\ref{sec:discussion} discusses scope and limitations. Detailed proofs are collected in Appendices~\ref{app:upper-proofs} and~\ref{app:lower-proofs}.

@@ -1,0 +1,603 @@
+\section{Technical construction and upper-bound proofs}
+\label{app:upper-proofs}
+
+The main text indexes the algorithm by the robustness multiplier $\rho$.
+For the exact finite-time proof, we use $F$ for a deterministic upper bound
+on the regret of a freshly started fallback algorithm. It is a prescribed
+budget, not a random variable or an additional problem parameter. To obtain
+Theorem~\ref{thm:rho-tradeoff}, multiply a valid sparse fallback budget,
+padded to be at least $\sqrt{sdT}$, by $\rho$. Thus
+\[
+ F\geq\rho\sqrt{sdT},\qquad
+ F=\widetilde O(\rho\sqrt{sdT}).
+\]
+All choices of $\rho$ use the same sparse fallback and hint selector; only
+the perturbation size and switching threshold change. The remaining
+symbols in this appendix describe confidence bounds and intermediate
+estimates used to prove the guarantee.
+
+This section gives a reduction from a stochastic linear-bandit algorithm and
+a learner over a finite hint set to an algorithm that satisfies both regret
+guarantees.  The construction uses the same noisy random projections of the
+unknown parameter to evaluate every hint.  Its analysis does not require the
+parameter to be sparse; sparsity enters only through the regret guarantee of
+the fallback algorithm.
+
+We use the model and noise filtration of Section~\ref{sec:setup-results},
+which includes all initial sketch directions and all decisions made before
+each observation.  The reduction also applies in dimension one.  The
+parameter and hints are fixed before the algorithm draws its randomness,
+and we assume
+\begin{equation}
+ c\leq r:=\|\theta\|_2\leq 1
+ \qquad\text{for some }c\in(0,1].
+ \label{eq:upper-norm-range}
+\end{equation}
+The algorithm below does not use $r$ or $c$.
+
+The initial set $\mathcal{H}=\{h_1,\ldots,h_m\}$ consists of unit vectors and
+is symmetric: $h\in\mathcal{H}$ implies $-h\in\mathcal{H}$.  Define
+\[
+ \mu_h=\langle\theta,h\rangle,\qquad
+ \mu_* = \max_{h\in\mathcal{H}}\mu_h,\qquad
+ \Delta=r-\mu_*.
+\]
+In particular, $0\leq\mu_*\leq r$ and $0\leq\Delta\leq 1$.  We study the
+random pseudo-regrets
+\[
+ R_T=\sum_{t=1}^T\bigl(r-\langle\theta,x_t\rangle\bigr),
+ \qquad
+ R_{T,\mathcal{H}}=\sum_{t=1}^T
+       \bigl(\mu_*-\langle\theta,x_t\rangle\bigr).
+\]
+They satisfy the pathwise identity
+\begin{equation}
+ R_T=T\Delta+R_{T,\mathcal{H}}.
+ \label{eq:upper-regret-identity}
+\end{equation}
+
+\begin{remark}[Preprocessing the hints]
+An arbitrary nonzero hint in the unit ball can be normalized, and its negative
+can be added.  This creates at most twice as many hints and cannot decrease
+the largest hint reward.  Zero hints can be removed; if every hint is zero,
+one may use any antipodal pair of unit vectors.  A bound against the resulting
+hint set implies the same bound against the original best hint.  In
+particular, symmetrization makes the distance-to-line test below valid even
+when some original hints are negatively correlated with $\theta$.
+\end{remark}
+
+\subsection{Antithetic probes produce two useful observations}
+
+\begin{lemma}[Paired observations and their cost]
+\label{lem:upper-paired-probes}
+Let $h,g$ be unit vectors and let $0<\varepsilon\leq 1/8$.  Put
+\[
+ z_\pm=\|h\pm\varepsilon g\|_2,
+ \qquad
+ a_\pm=\frac{h\pm\varepsilon g}{z_\pm}.
+\]
+Choose both actions before observing either reward, and let $Y_+,Y_-$ be
+their rewards.  Then
+\begin{equation}
+ U=\frac{z_+Y_++z_-Y_-}{2},
+ \qquad
+ V=\frac{z_+Y_+-z_-Y_-}{2\varepsilon}
+ \label{eq:upper-paired-observations}
+\end{equation}
+satisfy, conditionally on the history before the pair,
+\[
+ \mathbb{E}[U]=\langle\theta,h\rangle,
+ \qquad
+ \mathbb{E}[V]=\langle\theta,g\rangle.
+\]
+Their centered noises are respectively $1$-sub-Gaussian and
+$\varepsilon^{-1}$-sub-Gaussian.  The pair also satisfies the deterministic
+regret inequality
+\begin{equation}
+ \langle\theta,2h-a_+-a_-\rangle\leq 8r\varepsilon^2
+ \leq 8\varepsilon^2.
+ \label{eq:upper-paired-cost}
+\end{equation}
+Neither assertion requires $U$ and $V$ to be independent.
+\end{lemma}
+
+\begin{proof}
+The two conditional-mean identities follow by multiplying each reward by
+its known normalizing factor.  Since
+\[
+ z_+^2+z_-^2=2(1+\varepsilon^2),
+\]
+the variance proxies of the two centered observations are at most
+\[
+ \frac{z_+^2+z_-^2}{4}
+       =\frac{1+\varepsilon^2}{2}\leq 1,
+ \qquad
+ \frac{z_+^2+z_-^2}{4\varepsilon^2}
+       =\frac{1+\varepsilon^2}{2\varepsilon^2}
+       \leq\varepsilon^{-2}.
+\]
+The same calculation follows by iterating conditional moment-generating
+function bounds for conditionally sub-Gaussian noise.  Fixing both actions
+before the pair is observed ensures that all coefficients in this calculation
+are measurable before either noise is revealed.
+
+For the cost bound, let $f(x)=x/\|x\|_2$.  Direct differentiation gives
+\[
+ D^2f(x)[u,u]
+ =-\frac{2u\langle x,u\rangle}{\|x\|_2^3}
+  -\frac{x\|u\|_2^2}{\|x\|_2^3}
+  +\frac{3x\langle x,u\rangle^2}{\|x\|_2^5}.
+\]
+Consequently,
+\[
+ \|D^2f(x)[u,u]\|_2
+ \leq\frac{6\|u\|_2^2}{\|x\|_2^2}.
+\]
+Along the two segments $h\pm t g$, $0\leq t\leq\varepsilon$, the norm is at
+least $7/8$, so the last bound is at most $8$ when $\|u\|_2=1$.  Taylor's
+formula with integral remainder and cancellation of the two linear terms
+therefore yield
+\[
+ \|f(h+\varepsilon g)+f(h-\varepsilon g)-2f(h)\|_2
+ \leq 8\varepsilon^2.
+\]
+Cauchy--Schwarz proves \eqref{eq:upper-paired-cost}.
+\end{proof}
+
+The observation $U$ can be supplied to an ordinary hint-selection algorithm.
+The observation $V$ estimates the same scalar $\langle\theta,g\rangle$
+regardless of which hint was selected.  We will pool these second
+observations across hints.
+
+\subsection{A simultaneous sketch of the hint residuals}
+
+Fix a failure parameter $\delta\in(0,1)$, and set
+\begin{equation}
+ K=\left\lceil512\log\frac{4096m}{\delta}\right\rceil.
+ \label{eq:upper-K}
+\end{equation}
+Draw $g_1,\ldots,g_K$ independently and uniformly from the Euclidean unit
+sphere, and define the matrix
+\begin{equation}
+ P=\sqrt{\frac dK}
+ \begin{bmatrix}g_1^\top\\ \vdots\\ g_K^\top\end{bmatrix}.
+ \label{eq:upper-sketch}
+\end{equation}
+The hints and $\theta$ are fixed before these directions are drawn.
+
+\begin{lemma}[Simultaneous plane embedding]
+\label{lem:upper-plane-embedding}
+With probability at least $1-\delta/4$, for every $h\in\mathcal{H}$ and every
+$v\in\operatorname{span}\{\theta,h\}$,
+\begin{equation}
+ \frac12\|v\|_2^2\leq\|Pv\|_2^2\leq\frac32\|v\|_2^2.
+ \label{eq:upper-plane-embedding}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a fixed unit vector $u$, put $Z=\sqrt d\langle g,u\rangle$ for a uniform
+sphere vector $g$.  Its even moments satisfy
+\[
+ \mathbb{E}Z^{2k}
+ =\frac{d^k(2k-1)!!}{d(d+2)\cdots(d+2k-2)}
+ \leq 2^k k!.
+\]
+This formula also holds in dimension one.  Thus $X=Z^2-1$ has mean zero and
+$\mathbb{E}|X|^k\leq4^k k!$ for $k\geq2$.  Expanding its moment-generating
+function shows that, for $|\lambda|<1/4$,
+\[
+ \mathbb{E}e^{\lambda X}
+ \leq\exp\left(\frac{16\lambda^2}{1-4|\lambda|}\right).
+\]
+The exponential Markov inequality then gives
+\[
+ \mathbb{P}\left(\left|\|Pu\|_2^2-1\right|>t\right)
+ \leq2\exp\left(-\frac{Kt^2}{64+8t}\right).
+\]
+At $t=3/8$, the right-hand side is at most $2e^{-K/512}$.
+
+For each of the at most $m$ subspaces $\operatorname{span}\{\theta,h\}$,
+take a $1/8$-net of its unit sphere with at most $17^2$ elements.  A union
+bound shows that all net points have squared-norm distortion at most $3/8$
+except on an event of probability at most
+\[
+ 2\cdot17^2m e^{-K/512}\leq\delta/4.
+\]
+For a symmetric quadratic form on a subspace, its operator norm is at most
+$(1-2/8)^{-1}$ times the largest absolute quadratic form on such a net.
+Applying this to $P^\top P-I$ restricted to each subspace gives distortion
+at most $(4/3)(3/8)=1/2$, as asserted.
+\end{proof}
+
+Define the true sketched distance
+\[
+ D=\min_{h\in\mathcal{H}}
+       \operatorname{dist}(P\theta,\operatorname{span}(Ph)).
+\]
+On the embedding event, minimizing \eqref{eq:upper-plane-embedding} over
+vectors $\theta-\lambda h$ gives
+\[
+ \frac12\min_h\|P_h^\perp\theta\|_2^2
+ \leq D^2
+ \leq\frac32\min_h\|P_h^\perp\theta\|_2^2,
+\]
+where $P_h^\perp\theta=\theta-\langle\theta,h\rangle h$.  Symmetry of
+$\mathcal{H}$ implies
+\begin{equation}
+ \min_h\|P_h^\perp\theta\|_2^2
+ =r^2-\mu_*^2=(r+\mu_*)\Delta.
+ \label{eq:upper-residual-gap-identity}
+\end{equation}
+We therefore have the particularly useful bounds
+\begin{equation}
+ \frac{c\Delta}{2}\leq D^2\leq3\Delta.
+ \label{eq:upper-D-gap}
+\end{equation}
+
+The probing direction on pair $n$ is chosen cyclically:
+$j_n=1+((n-1)\bmod K)$.  Let $q_j(n)$ be the number of pairs among the first
+$n$ that use $g_j$.  For $q_j(n)>0$, let $\widehat z_j(n)$ be the mean of
+their $V$ observations.  After $n\geq K$ pairs, define
+\begin{equation}
+ \widehat w_n=\sqrt{\frac dK}
+       (\widehat z_1(n),\ldots,\widehat z_K(n))^\top,
+ \qquad
+ \ell=\log\frac{8KT}{\delta},
+ \qquad
+ b_n=\left(\frac{2d\ell}
+      {\varepsilon^2\lfloor n/K\rfloor}\right)^{1/2}.
+ \label{eq:upper-sketch-radius}
+\end{equation}
+
+\begin{lemma}[Sketch confidence under adaptive hint selection]
+\label{lem:upper-sketch-confidence}
+Conditionally on the drawn directions, with probability at least
+$1-\delta/4$, simultaneously for every observed prefix $K\leq n\leq T$,
+\begin{equation}
+ \|\widehat w_n-P\theta\|_2\leq b_n.
+ \label{eq:upper-sketch-confidence}
+\end{equation}
+The hints used in these pairs may be chosen adaptively from the entire
+previous history.  For $n\geq2K$,
+\begin{equation}
+ b_n^2\leq\frac{4dK\ell}{\varepsilon^2 n}.
+ \label{eq:upper-simple-radius}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:upper-paired-probes}, each centered observation for direction
+$g_j$ is conditionally $\varepsilon^{-1}$-sub-Gaussian, with fixed conditional
+mean $\langle\theta,g_j\rangle$.  Martingale sub-Gaussian concentration and a
+union bound over $j\leq K$ and sample counts $1\leq q\leq T$ give
+\[
+ |\widehat z_j(q)-\langle\theta,g_j\rangle|
+ \leq \varepsilon^{-1}\sqrt{2\ell/q}
+\]
+simultaneously except on an event of probability at most
+$2KT e^{-\ell}=\delta/4$.  The notation $\widehat z_j(q)$ here means the
+average after $q$ observations of direction $j$.  These bounds apply to
+observed prefixes of a stopped experiment: one can equivalently continue
+the experiment after stopping with arbitrary predictable hints and retain
+the same simultaneous event.
+
+Since $q_j(n)\geq\lfloor n/K\rfloor$ for $n\geq K$, summing the squared
+coordinate bounds after multiplication by $d/K$ proves
+\eqref{eq:upper-sketch-confidence}.  Finally,
+$\lfloor n/K\rfloor\geq n/(2K)$ proves
+\eqref{eq:upper-simple-radius}.
+\end{proof}
+
+For $n\geq K$ let
+\begin{equation}
+ \widehat D_n=\min_{h\in\mathcal{H}}
+    \operatorname{dist}(\widehat w_n,\operatorname{span}(Ph)),
+ \qquad
+ L_n=\frac{(\widehat D_n-b_n)_+^2}{3}.
+ \label{eq:upper-gap-lower-bound}
+\end{equation}
+Distance to a fixed subspace is $1$-Lipschitz.  Taking a minimum preserves
+this property, so the two good events above imply
+\begin{equation}
+ |\widehat D_n-D|\leq b_n,
+ \qquad L_n\leq\Delta.
+ \label{eq:upper-gap-validity}
+\end{equation}
+This certification uses only the known bound $r\leq1$; the lower bound $c$
+is needed for the detection-time analysis, not for the algorithm.
+
+\subsection{The hint learner and fallback interfaces}
+
+\begin{assumption}[Two input algorithms]
+\label{ass:upper-input-algorithms}
+The reduction is given the following algorithms and deterministic bounds.
+\begin{enumerate}
+ \item A hint learner which, on each query, selects $h\in\mathcal{H}$ and
+ receives an observation with conditional mean $\mu_h$ and conditionally
+ $1$-sub-Gaussian centered noise.  With probability at least $1-\delta/4$,
+ simultaneously for every prefix of at most $T$ queries, its regret is at
+ most a known $B\geq0$.
+ \item A fallback linear-bandit algorithm such that, when freshly started
+ after any history and run for any remaining horizon $N\leq T$, its
+ pseudo-regret is at most a known $F$ with conditional probability at least
+ $1-\delta/4$.  The bound $F$ is independent of the unknown $\theta$ within
+ the parameter class under consideration, and
+ \begin{equation}
+ F\geq\sqrt{dT}.
+ \label{eq:upper-F-lower}
+ \end{equation}
+\end{enumerate}
+\end{assumption}
+
+Only one call to the fallback is made.  A uniform-in-horizon bound for that
+algorithm is sufficient for the second interface; alternatively one can
+use its usual fixed-horizon bound with the remaining horizon specified at
+the time of the call.
+
+\begin{lemma}[An explicit hint learner]
+\label{lem:upper-ucb}
+The first interface in Assumption~\ref{ass:upper-input-algorithms} can be
+satisfied with
+\begin{equation}
+ B=8\sqrt{mT\log(8mT/\delta)}.
+ \label{eq:upper-UCB-B}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use UCB, giving an unobserved hint infinite upper confidence bound and using
+radius $\sqrt{2\ell_H/q}$ after $q\geq1$ observations, where
+$\ell_H=\log(8mT/\delta)$.  The usual conditional sub-Gaussian martingale
+bound, unioned over all $m$ hints and all sample counts up to $T$, shows that
+every empirical mean is within its radius with probability at least
+$1-\delta/4$.  This argument is valid under adaptive sampling by applying
+the exponential martingale at the time of the $q$th pull of the given hint.
+
+On this event, a previously observed selected hint has gap at most twice its
+current radius.  If $N_h$ is its total count after $Q$ queries, summing these
+radii and using $\sum_{q=1}^{n}q^{-1/2}\leq2\sqrt n$ gives
+\[
+ \sum_{u=1}^Q(\mu_*-\mu_{h_u})
+ \leq 2\min\{m,Q\}+4\sqrt{2\ell_H}\sum_h\sqrt{N_h}
+ \leq \bigl(2+4\sqrt{2\ell_H}\bigr)\sqrt{mQ}
+ \leq 8\sqrt{mQ\ell_H}.
+\]
+Here the first pull of a hint costs at most two because every mean lies in
+$[-1,1]$.  The same event proves the assertion simultaneously for all
+prefixes $Q\leq T$.
+\end{proof}
+
+\subsection{The reduction and its high-probability guarantee}
+
+The reduction first computes $K$ and $\ell$ from
+\eqref{eq:upper-K}--\eqref{eq:upper-sketch-radius}.  It handles three
+boundary cases as follows.
+\begin{enumerate}
+ \item If $F\geq T$, run the hint learner on unperturbed hints for the entire
+ horizon.
+ \item Otherwise, if $B\geq F$, run the fallback for the entire horizon.
+ \item Otherwise, if $T<8K$, run the hint learner on unperturbed hints for the
+ entire horizon.
+\end{enumerate}
+In the remaining case, $F<T$, $B<F$, and $T\geq8K$.  By
+\eqref{eq:upper-F-lower}, these inequalities imply $F>d$.  Set
+\begin{equation}
+ \varepsilon^2=\frac{d}{64F},\qquad
+ N_0=\lfloor T/4\rfloor,\qquad
+ \tau=\frac{4F}{T}.
+ \label{eq:upper-algorithm-parameters}
+\end{equation}
+Thus $\varepsilon\leq1/8$.  Draw the sketch directions, and proceed as
+follows.
+\begin{enumerate}
+ \item For pairs $n=1,\ldots,N_0$, obtain a hint from the hint learner and
+ play the two actions from Lemma~\ref{lem:upper-paired-probes} with direction
+ $g_{j_n}$.  Supply $U$ to the hint learner and add $V$ to the estimate for
+ direction $j_n$.
+ \item After any completed pair $n\geq K$, compute $L_n$ from
+ \eqref{eq:upper-gap-lower-bound}.  If $L_n\geq\tau$, stop probing and run a
+ fresh fallback instance for all remaining rounds.
+ \item If no switch has occurred after $N_0$ pairs, continue the same hint
+ learner on unperturbed hint actions for the remaining rounds.  Do not make
+ any further switching decisions.
+\end{enumerate}
+The test is made only after a completed pair, so every switch occurs at an
+actual time $t=2n\leq T/2$.  The same hint learner is used before and after
+the probing phase; an observation obtained from a pair counts as one query
+to that learner.
+
+\begin{theorem}[Shared-probe upper bound]
+\label{thm:upper-shared-probe}
+Under \eqref{eq:upper-norm-range} and
+Assumption~\ref{ass:upper-input-algorithms}, the reduction above satisfies,
+with probability at least $1-\delta$, simultaneously
+\begin{align}
+ R_{T,\mathcal{H}}
+ &\leq 2B+\frac{dT}{32F},
+ \label{eq:upper-consistency}\\
+ R_T
+ &\leq \frac{2^{18}}{c}\,K\ell F.
+ \label{eq:upper-robustness}
+\end{align}
+In particular, on the same event,
+\begin{equation}
+ R_T\leq\min\left\{
+ \frac{2^{18}}{c}K\ell F,
+ \ T\Delta+2B+\frac{dT}{32F}
+ \right\}.
+ \label{eq:upper-combined-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Work on the intersection of the embedding event, the sketch-confidence
+event, the hint learner's prefix-regret event, and the fallback's event if
+the fallback is used.  The first three events have total failure probability
+at most $3\delta/4$.  Because the fallback is freshly started at most once
+and has its guarantee conditionally on the history at that start, its event
+fails with probability at most $\delta/4$.  Thus the intersection has
+probability at least $1-\delta$.  Unused events may simply be omitted in a
+boundary branch.
+
+We first dispose of the three boundary branches.  If $F\geq T$, the total
+regret is at most $2T\leq2F$, and the hinted regret is at most $B$.  If
+$B\geq F$ and the fallback is used, its total regret is at most $F$ and its
+hinted regret is at most $F\leq B$.  Finally, in the branch $T<8K$ the hinted
+regret is at most $B$ and the total regret is at most
+$2T<16K\leq16K\ell F$.  We used $F\geq\sqrt{dT}\geq1$ and $\ell\geq1$.
+All three branches satisfy the theorem.
+
+Consider the main branch.  Before a possible switch, let $Q$ be the number
+of queries supplied to the hint learner.  A paired query has actual regret
+against the best hint at most
+\[
+ 2(\mu_*-\mu_h)+8\varepsilon^2,
+\]
+whereas an unpaired query has regret $\mu_*-\mu_h$.  All these arm gaps are
+nonnegative.  Therefore the different query durations cause no difficulty:
+the total gap contribution is at most twice the hint learner's prefix
+regret.  There are at most $N_0\leq T/4$ pairs, so the hinted regret before
+a switch, or over the entire run if there is no switch, is at most
+\begin{equation}
+ 2B+8\varepsilon^2N_0
+ \leq2B+2\varepsilon^2T
+ =2B+\frac{dT}{32F}.
+ \label{eq:upper-pre-switch-hint-bound}
+\end{equation}
+
+If a switch occurs at time $t\leq T/2$, validity of the certificate gives
+$\Delta\geq4F/T$.  The fallback's hinted regret is at most
+\[
+ F-(T-t)\Delta\leq F-\frac T2\frac{4F}{T}=-F\leq0.
+\]
+This proves \eqref{eq:upper-consistency}, including the switching case.
+
+For robustness, first suppose there is no switch.  Since $T\geq8K$,
+$N_0\geq2K$ and $N_0\geq T/8$.  Failure of the last test and
+\eqref{eq:upper-gap-validity} imply
+\[
+ D\leq\widehat D_{N_0}+b_{N_0}
+ \leq 2b_{N_0}+\sqrt{12F/T}.
+\]
+Together with \eqref{eq:upper-D-gap}, this gives
+\[
+ T\Delta\leq\frac{16T}{c}b_{N_0}^2+\frac{48F}{c}.
+\]
+By \eqref{eq:upper-simple-radius} and the value of $\varepsilon$,
+\[
+ b_{N_0}^2
+ \leq\frac{32dK\ell}{\varepsilon^2T}
+ =\frac{2048K\ell F}{T}.
+\]
+Consequently,
+\begin{equation}
+ T\Delta\leq\frac{32768K\ell F+48F}{c}.
+ \label{eq:upper-no-switch-gap-cost}
+\end{equation}
+Adding \eqref{eq:upper-pre-switch-hint-bound} proves the robustness claim in
+this case: $B<F$ and $dT/F\leq F$ by \eqref{eq:upper-F-lower}.
+
+It remains to bound the regret when a switch occurs after $n_s$ pairs.  If
+$\Delta<96F/(cT)$, the pre-switch gap contribution is at most
+$2n_s\Delta\leq T\Delta<96F/c$.  Otherwise set
+\[
+ n_*=\left\lceil\frac{128dK\ell}
+                         {c\varepsilon^2\Delta}\right\rceil.
+\]
+This integer is at least $2K$.  If $n_*\leq N_0$, then
+\[
+ b_{n_*}^2\leq\frac{c\Delta}{32}\leq\frac{D^2}{16}.
+\]
+The confidence event therefore gives
+\[
+ L_{n_*}
+ \geq\frac{(D-2b_{n_*})^2}{3}
+ \geq\frac{D^2}{12}
+ \geq\frac{c\Delta}{24}
+ \geq\frac{4F}{T}.
+\]
+Thus the algorithm must have switched by pair $n_*$.  If $n_*>N_0$, the
+actual switching pair is also no larger than $n_*$.  In either case,
+\[
+ 2n_s\Delta
+ \leq\frac{256dK\ell}{c\varepsilon^2}+2\Delta
+ \leq\frac{16384K\ell F}{c}+2.
+\]
+The total regret is the pre-switch gap contribution, plus the pre-switch
+hinted regret bounded in \eqref{eq:upper-pre-switch-hint-bound}, plus at most
+$F$ from the fallback.  Using $B<F$, $F\geq1$, $K\ell\geq1$, and
+$dT/F\leq F$ again proves \eqref{eq:upper-robustness}.  The stated constant
+$2^{18}/c$ dominates all the preceding cases.  Finally,
+\eqref{eq:upper-combined-bound} follows from
+\eqref{eq:upper-regret-identity} and the two simultaneous bounds.
+\end{proof}
+
+\begin{corollary}[Finite-hint specialization]
+\label{cor:upper-finite-hints}
+With the UCB hint learner of Lemma~\ref{lem:upper-ucb}, the reduction satisfies
+\[
+ R_{T,\mathcal{H}}
+ \leq16\sqrt{mT\log(8mT/\delta)}+\frac{dT}{32F}
+\]
+and the robust bound \eqref{eq:upper-robustness}.  Suppressing logarithmic
+factors and constants depending on $c$, this is
+\[
+ R_T\leq\min\left\{
+   \widetilde O(F),\;
+   T\Delta+\widetilde O\left(\sqrt{mT}+\frac{dT}{F}\right)
+ \right\}.
+\]
+\end{corollary}
+
+\begin{corollary}[Dense and sparse fallback guarantees]
+\label{cor:upper-sparse-fallback}
+If a fallback has high-probability regret
+$\widetilde O(D\sqrt T)$ with $D\geq\sqrt d$, choose a valid deterministic
+bound $F=\widetilde O(D\sqrt T)$ padded, if necessary, so that
+$F\geq D\sqrt T$.  Then the construction gives
+\[
+ R_T=\widetilde O(D\sqrt T),
+ \qquad
+ R_{T,\mathcal{H}}
+ =\widetilde O\left(\left(\sqrt m+\frac dD\right)\sqrt T\right).
+\]
+In particular, a dense fallback with $D=d$, such as
+OFUL~\cite{abbasi2011oful}, gives hinted regret
+$\widetilde O((\sqrt m+1)\sqrt T)$.  A fallback for unknown-support
+$s$-sparse parameters with $D=\sqrt{sd}$, obtained by sparse
+online-to-confidence-set conversion~\cite{abbasi2012sparse}, gives
+\[
+ R_T=\widetilde O(\sqrt{sdT}),
+ \qquad
+ R_{T,\mathcal{H}}
+ =\widetilde O\left(\left(\sqrt m+\sqrt{d/s}\right)\sqrt T\right).
+\]
+These are upper bounds conditional on the stated fallback guarantees; no
+claim about the minimax optimality of a fallback in every restricted
+fixed-norm class is needed.
+\end{corollary}
+
+\begin{remark}[Other hint learners and a known support]
+The term $B$ in Theorem~\ref{thm:upper-shared-probe} is modular.  Any finite-action
+linear-bandit algorithm with the required conditional-noise prefix guarantee
+can replace UCB.  The paired observations remain valid linear observations
+on the original hint vectors.  Similarly, if the parameter is known to lie
+in a specified coordinate subspace, the whole construction can be run in
+that subspace after projecting, normalizing, and symmetrizing the hints.
+Then $d$ in the verification term is the dimension of that known subspace.
+Unknown sparsity alone does not justify this dimensional replacement.
+\end{remark}
+
+\begin{remark}[Probability, the norm assumption, and logarithms]
+The simultaneous embedding is asserted for each fixed problem
+$(\theta,\mathcal{H})$, not for parameters chosen after seeing the sketch.
+The algorithm never estimates $r$ and does not require its exact value.
+The lower bound in \eqref{eq:upper-norm-range} is used only through
+$D^2\geq c\Delta/2$; without a fixed lower bound on $r$, the displayed
+robustness constant cannot be taken uniform by this proof.  The explicit
+verification overhead is $K\ell=O(\log(m/\delta)
+\log(T\log(m/\delta)/\delta))$.  Finally, taking $\delta=(T+1)^{-2}$ gives
+expected-regret versions, since both pseudo-regrets are bounded above by
+$2T$ and the contribution of the failure event is at most $2/T$.
+\end{remark}

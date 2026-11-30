@@ -1,0 +1,275 @@
+\section{Lower bounds: selecting a hint and validating its support}
+\label{sec:lower-bounds}
+
+This section separates two costs: selecting among the supplied hints and
+checking that a seemingly good hint has not missed an unknown coordinate.
+Both costs persist when the parameter has at most two nonzero coordinates.
+The second cost is the reason that a sparse worst-case guarantee cannot be
+combined with the dense problem's consistency guarantee by a direct
+substitution of the sparsity for the dimension.
+
+Throughout this section, $d\ge 2$, $T\ge 1$ is an integer, the action set is
+the full Euclidean unit ball, and the observation noise consists of independent
+standard Gaussian variables.  Gaussian noise is a subclass of the noise model
+used for the upper bounds.  We write
+\[
+  \mathcal P_2
+  =\left\{\theta\in\mathbb R^d:
+      \|\theta\|_0\le 2,\quad \frac12\le\|\theta\|_2\le 1\right\}.
+\]
+In particular, $\mathcal P_2\subseteq\Theta_s(c)$ for every $s\ge 2$ and
+$0<c\le 1/2$.  The actual value of $\|\theta\|_2$ is not supplied to the
+learner.
+
+For a policy $\pi$ and a fixed hint list $\mathcal H$, let
+\[
+  R_T^\pi(\theta;\mathcal H)
+  =\mathbb E_\theta^\pi
+       \left[\sum_{t=1}^T
+       \bigl(\|\theta\|_2-\langle\theta,x_t\rangle\bigr)\right]
+\]
+denote expected regret.  The policy may use arbitrary actions in the ball;
+it is not restricted to playing the hints.  Write
+\[
+  \Delta_{\mathcal H}(\theta)
+  =\|\theta\|_2-\max_{h\in\mathcal H}\langle\theta,h\rangle.
+\]
+The expected regret relative to the best hint is therefore
+$R_T^\pi(\theta;\mathcal H)-T\Delta_{\mathcal H}(\theta)$, which need not
+be nonnegative.  All comparisons of statistical experiments below use the
+same hint list, the same policy, and the same inputs other than the unknown
+parameter.
+
+\subsection{Two elementary facts}
+
+\begin{lemma}[Euclidean regret and Gaussian change of measure]
+\label{lem:lb-geometry-kl}
+Let $\theta=r v$ with $r>0$ and $\|v\|_2=1$, and put
+$\overline x=T^{-1}\sum_{t=1}^T x_t$.  For every action sequence in the unit
+ball,
+\begin{equation}
+\label{eq:lb-regret-geometry}
+  \sum_{t=1}^T\bigl(r-\langle\theta,x_t\rangle\bigr)
+  \ge \frac r2\sum_{t=1}^T\|x_t-v\|_2^2
+  \ge \frac{rT}{2}\|\overline x-v\|_2^2.
+\end{equation}
+Let $P_\theta$ and $P_\lambda$ be the distributions of the complete
+interaction under two parameters, with the policy's randomness included in
+the experiment.  Then
+\begin{equation}
+\label{eq:lb-gaussian-kl}
+  \operatorname{KL}(P_\theta\,\|\,P_\lambda)
+  =\frac12\mathbb E_\theta
+       \left[\sum_{t=1}^T
+       \langle x_t,\theta-\lambda\rangle^2\right].
+\end{equation}
+\end{lemma}
+
+\noindent\emph{The proof is in Appendix~\ref{app:lower-geometry-kl}.}
+
+
+\subsection{A Pareto obstruction within the two-sparse class}
+
+The coordinate-aligned alternatives used by Cutkosky et al.~\cite{cutkosky2022hints}
+in their proof of Theorem~1 already have at most two nonzero coordinates.
+The following version records the sparse consequence, keeps the linear
+regret saturation explicit, and only assumes a regret bound at the single
+perfectly hinted base instance.
+
+\begin{theorem}[Two-sparse validation lower bound]
+\label{thm:lb-sparse-pareto}
+Fix any hint list $\mathcal H\subseteq B_2^d$ containing $e_1$ and any
+policy $\pi$.  Set
+\[
+  \theta_0=\tfrac12 e_1,
+  \qquad H=R_T^\pi(\theta_0;\mathcal H).
+\]
+Thus $e_1$ is exactly optimal at $\theta_0$, and $H$ is both ordinary
+regret and regret relative to the best hint at that parameter.  There is
+a parameter $\theta\in\mathcal P_2$ such that
+\begin{equation}
+\label{eq:lb-pareto-saturated}
+  R_T^\pi(\theta;\mathcal H)
+  \ge \frac{T}{512}
+       \min\left\{1,\frac{d-1}{H+1}\right\}.
+\end{equation}
+In particular, if
+$W=\sup_{\theta\in\mathcal P_2}R_T^\pi(\theta;\mathcal H)<T/512$,
+then
+\begin{equation}
+\label{eq:lb-pareto-product}
+  (H+1)W\ge\frac{(d-1)T}{512}.
+\end{equation}
+\end{theorem}
+
+\noindent\emph{The proof is in Appendix~\ref{app:lower-sparse-pareto}.}
+
+
+\begin{remark}[What the validation lower bound does and does not assume]
+\label{rem:lb-pareto-scope}
+The base parameter is one-sparse and its alternatives are two-sparse.
+Thus the result applies to an at-most-$s$ class for every $s\ge2$, even if
+the learner knows $s$.  It does not establish the same statement for the
+at-most-one-sparse class.  Nor does it establish the same statement when
+the exact value of $\|\theta\|_2$ is supplied: the base and alternative
+norms in the proof differ.  Bounds placing that unknown norm between
+positive constants do not remove the obstruction.
+
+The theorem also permits additional hints of arbitrary rank and arbitrary
+sparsity.  In particular, a one-dimensional hint span is not a certificate
+that the unknown support is contained in that span.  A trusted support
+set is different information: restricting the construction to a known
+coordinate set of size $s$ replaces $d-1$ by $s-1$ in
+\eqref{eq:lb-pareto-product}.
+\end{remark}
+
+\subsection{Selecting among perfect candidate hints}
+
+The next lower bound concerns a fixed supplied list in which one of the
+hints is guaranteed to be exactly optimal.  Unlike a reduction that
+restricts the learner to the hint actions, the proof allows every action
+in the Euclidean ball.
+
+\begin{theorem}[Two-sparse multiple-hint search lower bound]
+\label{thm:lb-hint-search}
+Let $d\ge2$, $M\ge2$, and
+\[
+ n=\min\{M-1,d-1\}.
+\]
+There exist a list $\mathcal H$ of at most $M$ unit-norm hints and a finite
+family $\Theta_{\mathcal H}\subseteq\mathcal P_2$, both determined by
+$(d,M,T)$ and not by the policy, with the following properties:
+\begin{enumerate}
+ \item Every $\theta\in\Theta_{\mathcal H}$ has its optimal action in
+       $\mathcal H$, so $\Delta_{\mathcal H}(\theta)=0$.
+ \item Every supplied hint has at most two nonzero coordinates.
+ \item For every policy $\pi$,
+ \begin{equation}
+ \label{eq:lb-hint-search}
+  \max_{\theta\in\Theta_{\mathcal H}}
+     R_T^\pi(\theta;\mathcal H)
+  \ge\frac1{1024}\min\{T,\sqrt{nT}\}.
+ \end{equation}
+\end{enumerate}
+The bound continues to hold if the learner is told the finite family
+$\Theta_{\mathcal H}$ in addition to the promise that one hint is
+optimal.  Repeating hints gives a list of exactly $M$ entries if desired.
+\end{theorem}
+
+\noindent\emph{The proof is in Appendix~\ref{app:lower-hint-search}.}
+
+
+\begin{remark}[The case of one promised perfect hint]
+\label{rem:lb-one-perfect-hint}
+For $M=1$, the promise that the supplied hint is optimal permits zero
+regret by always playing it.  Thus a search lower bound must vanish at
+$M=1$.  In that case the nonzero consistency cost arises from requiring
+robustness when the promise is false, as in
+Theorem~\ref{thm:lb-sparse-pareto}.  This distinction is why
+\eqref{eq:lb-hint-search} contains $M-1$ rather than $M$.
+\end{remark}
+
+\subsection{Consequences for the robustness--consistency tradeoff}
+
+\begin{corollary}[Two necessary costs]
+\label{cor:lb-combined}
+Let $2\le s\le d$, $0<c\le1/2$, and suppose a policy has the uniform
+expected guarantees
+\begin{equation}
+\label{eq:lb-uniform-guarantees}
+ R_T^\pi(\theta;\mathcal H)\le W,
+ \qquad
+ R_T^\pi(\theta;\mathcal H)
+       -T\Delta_{\mathcal H}(\theta)\le G
+\end{equation}
+for all $\theta\in\Theta_s(c)$ and all lists of at most $M$ hints, where
+$G\ge0$.  For the conclusions below, it is sufficient that the second
+guarantee hold only on instances with $\Delta_{\mathcal H}(\theta)=0$.
+If $0<W<T/512$, then
+\begin{equation}
+\label{eq:lb-consistency-validation}
+ G+1\ge\frac{(d-1)T}{512W}.
+\end{equation}
+For $M\ge2$, independently of this restriction on $W$,
+\begin{equation}
+\label{eq:lb-consistency-search}
+ \min\{G,W\}
+ \ge\frac1{1024}
+      \min\left\{T,\sqrt{\min\{M-1,d-1\}\,T}\right\}.
+\end{equation}
+For $M\ge2$, both lower bounds can be obtained with the same hint list
+from Theorem~\ref{thm:lb-hint-search}; the validating alternatives need
+not have an optimal hint in that list.
+\end{corollary}
+
+\noindent\emph{The proof is in Appendix~\ref{app:lower-combined}.}
+
+
+In particular, in the nonsaturated range $2\le M\le d$ and $T\ge M-1$,
+the two necessary costs are, up to constants and the additive one,
+\begin{equation}
+\label{eq:lb-frontier-order}
+ G+1\gtrsim
+ \max\left\{\sqrt{MT},\frac{dT}{W}\right\}.
+\end{equation}
+For nonnegative numbers, their sum lies between their maximum and twice
+their maximum. The upper bound of Theorem~\ref{thm:rho-tradeoff} therefore
+has matching polynomial dependence after substituting
+$W=\widetilde O(\rho\sqrt{sdT})$, provided the actual robustness budget is
+sublinear as required above and the other feasibility conditions hold.
+Logarithmic factors in the budget should be retained in numerical comparisons. The
+search and validation constructions do not show that one fixed parameter
+simultaneously pays the sum of the two costs; such a claim is unnecessary
+for a uniform worst-case tradeoff.
+
+\begin{corollary}[Consequence of a sparse robustness budget]
+\label{cor:lb-sparse-budget}
+Under the assumptions of Corollary~\ref{cor:lb-combined}, fix
+$1\leq\rho\leq\sqrt{d/s}$. Suppose the robustness guarantee is
+\[
+ W\le C L_T\rho\sqrt{sdT}<T/512,
+\]
+where $C>0$ and $L_T\ge1$.  Then
+\[
+ G+1\ge\frac{d-1}{512C\sqrt{sd}}\,
+                 \frac{\sqrt T}{\rho L_T}.
+\]
+Consequently, for $2\le M\le d$ and $T\ge M-1$, a polynomial-order
+consistency budget must be at least
+\[
+ \max\left\{\sqrt{MT},\frac1{\rho L_T}\sqrt{\frac{dT}{s}}\right\}
+\]
+up to constants depending on $C$ and an additive one.  For $M=1$, the second
+term remains necessary under the same robustness requirement.
+\end{corollary}
+
+The last corollary is conditional on the stated robustness guarantee;
+it does not assert that $\sqrt{sdT}$ is the minimax rate in every
+finite-horizon regime.  In the long-horizon regime where that budget is
+available and sublinear, the largest polynomial improvement furnished
+by one hint at $\rho=1$ is at most a factor of order $s$.  In particular, when $s=2$
+there is no polynomial improvement over that robustness scale.  At
+$\rho=1$ and $s=d$, the validation term reduces to the dense consistency scale
+$\sqrt T$.
+
+\begin{remark}[Scope of the matching statement]
+\label{rem:lb-matching-scope}
+For $M>d$, the search lower bound proved here saturates at
+$\sqrt{(d-1)T}$; it does not match a $\sqrt{MT}$ selector term.  An upper
+bound capped by its robustness guarantee remains valid when
+the hint-selection term exceeds that guarantee, but this cap is not a proof that many hints are useless.
+In particular, at $\rho=1$, the condition
+$M>sd$ makes that generic selector term exceed $\sqrt{sdT}$.  Better selection
+bounds based on the geometry or redundancy of the hint list may still
+be useful there.  No optimality claim for $M>d$ is made by the present
+lower bounds.
+
+For $M=1$, the upper bound's selection term is $\sqrt T$, and
+$\rho^{-1}\sqrt{dT/s}\geq\sqrt T$ throughout the range
+$1\leq\rho\leq\sqrt{d/s}$. The validation lower bound therefore supplies
+the matching polynomial rate without a separate single-hint search cost.
+The saturated statement
+\eqref{eq:lb-pareto-saturated}, rather than an uncapped product formula,
+should be used whenever the allowed robustness is a constant fraction
+of $T$ or larger.
+\end{remark}

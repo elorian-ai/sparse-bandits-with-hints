@@ -1,0 +1,122 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbasi-Yadkori et~al.(2011)Abbasi-Yadkori, P{\'a}l, and
+  Szepesv{\'a}ri]{abbasi2011oful}
+Yasin Abbasi-Yadkori, D{\'a}vid P{\'a}l, and Csaba Szepesv{\'a}ri.
+\newblock Improved algorithms for linear stochastic bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~24, pages 2312--2320, 2011.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2011/hash/e1d5be1c7f2f456670de3d53c7b54f4a-Abstract.html}.
+
+\bibitem[Abbasi-Yadkori et~al.(2012)Abbasi-Yadkori, P{\'a}l, and
+  Szepesv{\'a}ri]{abbasi2012sparse}
+Yasin Abbasi-Yadkori, D{\'a}vid P{\'a}l, and Csaba Szepesv{\'a}ri.
+\newblock Online-to-confidence-set conversions and application to sparse
+  stochastic bandits.
+\newblock In \emph{Proceedings of the Fifteenth International Conference on
+  Artificial Intelligence and Statistics}, volume~22 of \emph{Proceedings of
+  Machine Learning Research}, pages 1--9. PMLR, 2012.
+\newblock URL \url{https://proceedings.mlr.press/v22/abbasi-yadkori12.html}.
+
+\bibitem[Achlioptas(2003)]{achlioptas2003jl}
+Dimitris Achlioptas.
+\newblock Database-friendly random projections: {Johnson--Lindenstrauss} with
+  binary coins.
+\newblock \emph{Journal of Computer and System Sciences}, 66\penalty0
+  (4):\penalty0 671--687, 2003.
+\newblock \doi{10.1016/S0022-0000(03)00025-4}.
+\newblock URL \url{https://doi.org/10.1016/S0022-0000(03)00025-4}.
+
+\bibitem[Auer et~al.(2002)Auer, Cesa-Bianchi, and Fischer]{auer2002ucb}
+Peter Auer, Nicol{\`o} Cesa-Bianchi, and Paul Fischer.
+\newblock Finite-time analysis of the multiarmed bandit problem.
+\newblock \emph{Machine Learning}, 47\penalty0 (2--3):\penalty0 235--256, 2002.
+\newblock \doi{10.1023/A:1013689704352}.
+\newblock URL \url{https://doi.org/10.1023/A:1013689704352}.
+
+\bibitem[Bergstra and Bengio(2012)]{bergstra2012random}
+James Bergstra and Yoshua Bengio.
+\newblock Random search for hyper-parameter optimization.
+\newblock \emph{Journal of Machine Learning Research}, 13\penalty0
+  (10):\penalty0 281--305, 2012.
+\newblock URL \url{https://www.jmlr.org/papers/v13/bergstra12a.html}.
+
+\bibitem[Bhaskara et~al.(2023)Bhaskara, Cutkosky, Kumar, and
+  Purohit]{bhaskara2023queries}
+Aditya Bhaskara, Ashok Cutkosky, Ravi Kumar, and Manish Purohit.
+\newblock Bandit online linear optimization with hints and queries.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pages 2313--2336. PMLR, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/bhaskara23a.html}.
+
+\bibitem[Carpentier and Munos(2012)]{carpentier2012compressed}
+Alexandra Carpentier and R{\'e}mi Munos.
+\newblock Bandit theory meets compressed sensing for high-dimensional
+  stochastic linear bandit.
+\newblock In \emph{Proceedings of the Fifteenth International Conference on
+  Artificial Intelligence and Statistics}, volume~22 of \emph{Proceedings of
+  Machine Learning Research}, pages 190--198. PMLR, 2012.
+\newblock URL \url{https://proceedings.mlr.press/v22/carpentier12.html}.
+
+\bibitem[Cutkosky et~al.(2022)Cutkosky, Dann, Das, and
+  Zhang]{cutkosky2022hints}
+Ashok Cutkosky, Chris Dann, Abhimanyu Das, and Qiuyi Zhang.
+\newblock Leveraging initial hints for free in stochastic linear bandits.
+\newblock In \emph{Proceedings of the 33rd International Conference on
+  Algorithmic Learning Theory}, volume 167 of \emph{Proceedings of Machine
+  Learning Research}, pages 282--318. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v167/cutkosky22a.html}.
+
+\bibitem[Feurer et~al.(2015)Feurer, Springenberg, and
+  Hutter]{feurer2015initializing}
+Matthias Feurer, Jost~Tobias Springenberg, and Frank Hutter.
+\newblock Initializing {Bayesian} hyperparameter optimization via
+  meta-learning.
+\newblock In \emph{Proceedings of the Twenty-Ninth AAAI Conference on
+  Artificial Intelligence}, pages 1128--1135, 2015.
+\newblock URL
+  \url{https://cdn.aaai.org/ojs/9354/9354-13-12882-1-2-20201228.pdf}.
+
+\bibitem[Jang et~al.(2026)Jang, Tran, and Cesa-Bianchi]{jang2026fixedsupport}
+Kyoungseok Jang, Nam~Phuong Tran, and Nicol{\`o} Cesa-Bianchi.
+\newblock Sparse linear bandits with fixed sparsity support: Adversarial and
+  stochastic regimes.
+\newblock In \emph{Proceedings of the 29th International Conference on
+  Artificial Intelligence and Statistics}, volume 300 of \emph{Proceedings of
+  Machine Learning Research}, pages 1477--1485. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v300/jang26a.html}.
+
+\bibitem[Lattimore(2015)]{lattimore2015pareto}
+Tor Lattimore.
+\newblock The {Pareto} regret frontier for bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~28, pages 208--216, 2015.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2015/hash/6974ce5ac660610b44d9b9fed0ff9548-Abstract.html}.
+
+\bibitem[Lattimore et~al.(2020)Lattimore, Szepesv{\'a}ri, and
+  Weisz]{lattimore2020features}
+Tor Lattimore, Csaba Szepesv{\'a}ri, and Gell{\'e}rt Weisz.
+\newblock Learning with good feature representations in bandits and in {RL}
+  with a generative model.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pages 5662--5670. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/lattimore20a.html}.
+
+\bibitem[Wei et~al.(2020)Wei, Luo, and Agarwal]{wei2020predictors}
+Chen-Yu Wei, Haipeng Luo, and Alekh Agarwal.
+\newblock Taking a hint: How to leverage loss predictors in contextual bandits?
+\newblock In \emph{Proceedings of the Thirty Third Conference on Learning
+  Theory}, volume 125 of \emph{Proceedings of Machine Learning Research}, pages
+  3583--3634. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v125/wei20a.html}.
+
+\end{thebibliography}
