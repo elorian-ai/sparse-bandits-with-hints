@@ -1,0 +1,45 @@
+\section{Continual tuning: reusing past solutions without trusting them}
+\label{sec:continual}
+
+The single-task guarantees apply directly to a sequence of related tasks. This is the setting that motivates the paper: a model is retrained after a data refresh, an architecture change, or a shift in the target distribution, and the configurations that worked before are natural starting points for the next round of tuning. Past solutions are informative when the new task resembles an old one and misleading when it does not. The learner cannot tell which case it is in without spending samples.
+
+\paragraph{Model.}
+Consider $K$ tasks, each played for $T$ rounds. Task $k$ has an unknown parameter $\theta_k\in\Theta_s(c)$; the sequence $\theta_1,\ldots,\theta_K$ is fixed in advance but otherwise arbitrary, and the supports may differ across tasks. Before task $k$ begins, the learner forms a hint list $\cH^{(k)}\subseteq B_2^d$ with at most $M$ elements, using anything observed during tasks $1,\ldots,k-1$ together with any external suggestions. We call the rule that forms these lists the \emph{memory}. Within task $k$, observations follow the model of Section~\ref{sec:setup-results}, and the noise condition holds conditionally on everything observed in earlier tasks. Write $R^{(k)}_T$ for the regret of task $k$ and $\Delta_k=\Delta_{\cH^{(k)}}$ for the gap of its best remembered hint with respect to $\theta_k$.
+
+\begin{corollary}[Continual tuning with a memory of past solutions]
+\label{cor:continual}
+Fix $1\leq\rho\leq\sqrt{d/s}$ and $\delta\in(0,1)$. Run the algorithm of Theorem~\ref{thm:rho-tradeoff} on each task with confidence parameter $\delta/K$ and fresh internal randomness. For any memory rule, with probability at least $1-\delta$, simultaneously for every $k\leq K$,
+\begin{equation}
+ R^{(k)}_T\leq\min\left\{
+ \widetilde O\bigl(\rho\sqrt{sdT}\bigr),\quad
+ T\Delta_k+\widetilde O\!\left(\sqrt{MT}+\frac1\rho\sqrt{\frac{dT}{s}}\right)
+ \right\},
+ \label{eq:continual}
+\end{equation}
+where $\widetilde O$ now also suppresses logarithmic factors in $K$.
+\end{corollary}
+
+\begin{proof}
+Condition on everything observed before task $k$. The list $\cH^{(k)}$ and the parameter $\theta_k$ are then fixed, the internal randomness of task $k$ is fresh, and the noise satisfies the conditional sub-Gaussian assumption. Theorem~\ref{thm:rho-tradeoff} with confidence $\delta/K$ therefore gives \eqref{eq:continual} for task $k$ with conditional probability at least $1-\delta/K$. Taking expectations and a union bound over $k$ completes the proof.
+\end{proof}
+
+The corollary makes no assumption on how the tasks are related, and it is useful for that reason. We highlight four consequences.
+
+\paragraph{Reuse is safe.}
+Whatever the memory contains, no task costs more than a factor $\rho$ above tuning from scratch with the sparse guarantee. An adversarially chosen or badly outdated memory cannot cause unbounded harm, which is the main risk of naive warm starting. At $\rho=1$ the past is used at no worst-case cost at all, up to constants and logarithms.
+
+\paragraph{The robustness multiplier is a trust level.}
+In the continual reading, $\rho$ measures how much the learner trusts that the new task resembles an old one. A large $\rho$ lowers the validation term $\rho^{-1}\sqrt{dT/s}$ that is paid even when a remembered solution is exactly right, at the price of a larger loss if the task has genuinely changed. Theorem~\ref{thm:lb-sparse-pareto} shows that this exchange cannot be avoided: any learner whose expected worst-case regret on a task is $W<T/512$ pays order $(d-1)T/W$ on some task where a remembered solution is perfect.
+
+\paragraph{Remembering has a price.}
+If the memory keeps every past solution, then $M=k-1$ at task $k$, and the selection terms sum to order $\sum_{k\leq K}\sqrt{kT}\asymp K^{3/2}\sqrt T$. This growth is not an artifact of the algorithm. Theorem~\ref{thm:lb-hint-search} shows that for $2\leq M\leq d$, regret of order $\min\{T,\sqrt{(M-1)T}\}$ is necessary on a task where one of the $M$ remembered solutions is promised to be optimal, if the learner is not told which one. A continual learner must therefore either forget or obtain side information about which past task the current one resembles.
+
+\paragraph{A memory budget.}
+Balancing the two overhead terms, $\sqrt{MT}\leq\rho^{-1}\sqrt{dT/s}$ exactly when $M\leq d/(s\rho^2)$. A memory of
+\[
+ M^\star=\left\lceil\frac{d}{s\rho^{2}}\right\rceil
+\]
+past solutions therefore costs, in order, no more than validating a single hint; each solution kept beyond $M^\star$ increases the overhead of every subsequent task. At $\rho=1$ this budget is $d/s$, the transition point between the two regimes of Section~\ref{sec:setup-results}. The corollary does not say which $M^\star$ solutions to keep. That depends on how tasks recur and is left open.
+
+\paragraph{What the memory should store.}
+The bound \eqref{eq:continual} is only as good as the gap $\Delta_k$ of the best stored solution. If a task recurs exactly, so that $\theta_k=\theta_j$ for some $j<k$, then storing a near-optimal action from task $j$ makes $T\Delta_k$ small. The average action of task $j$ is always available and has gap exactly $R^{(j)}_T/T$, so storing it yields $T\Delta_k=R^{(j)}_T$: no worse than the earlier task, but no better. Obtaining a stored solution whose gap decays faster than the per-round regret of the task that produced it requires a separate end-of-task recommendation guarantee, which we do not establish here.
