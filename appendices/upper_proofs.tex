@@ -553,19 +553,19 @@ factors and constants depending on $c$, this is
 \begin{corollary}[Dense and sparse fallback guarantees]
 \label{cor:upper-sparse-fallback}
 If a fallback has high-probability regret
-$\widetilde O(D\sqrt T)$ with $D\geq\sqrt d$, choose a valid deterministic
-bound $F=\widetilde O(D\sqrt T)$ padded, if necessary, so that
-$F\geq D\sqrt T$.  Then the construction gives
+$\widetilde O(\kappa\sqrt T)$ with $\kappa\geq\sqrt d$, choose a valid deterministic
+bound $F=\widetilde O(\kappa\sqrt T)$ padded, if necessary, so that
+$F\geq \kappa\sqrt T$.  Then the construction gives
 \[
- R_T=\widetilde O(D\sqrt T),
+ R_T=\widetilde O(\kappa\sqrt T),
  \qquad
  R_{T,\mathcal{H}}
- =\widetilde O\left(\left(\sqrt m+\frac dD\right)\sqrt T\right).
+ =\widetilde O\left(\left(\sqrt m+\frac d\kappa\right)\sqrt T\right).
 \]
-In particular, a dense fallback with $D=d$, such as
+In particular, a dense fallback with $\kappa=d$, such as
 OFUL~\cite{abbasi2011oful}, gives hinted regret
 $\widetilde O((\sqrt m+1)\sqrt T)$.  A fallback for unknown-support
-$s$-sparse parameters with $D=\sqrt{sd}$, obtained by sparse
+$s$-sparse parameters with $\kappa=\sqrt{sd}$, obtained by sparse
 online-to-confidence-set conversion~\cite{abbasi2012sparse}, gives
 \[
  R_T=\widetilde O(\sqrt{sdT}),

@@ -1,7 +1,7 @@
 \section{Model and main consequences}
 \label{sec:setup-results}
 
-Fix integers $d\geq2$, $T\geq1$, $1\leq s\leq d$, and $M\geq1$, and a constant $c\in(0,1/2]$. The sparse parameter class is
+Fix integers $d\geq2$, $T\geq1$, $1\leq s\leq d$, and $M\geq1$, and a constant $c\in(0,1/2]$. The upper-bound analysis in Appendix~\ref{app:upper-proofs} allows any $c\in(0,1]$; the restriction $c\leq1/2$ is used only so that the two-sparse lower-bound instances, whose norms lie in $[1/2,1]$, belong to $\Theta_s(c)$. The sparse parameter class is
 \[
  \Theta_s(c)=\{\theta\in\mathbb R^d:\|\theta\|_0\leq s,
                     \ c\leq\|\theta\|_2\leq1\}.
@@ -86,7 +86,7 @@ The lower bounds in Section~\ref{sec:lower-bounds} match this tradeoff in polyno
  G\gtrsim\min\{T,\sqrt{\min\{M-1,d-1\}T}\}.
  \label{eq:main-lower-summary}
 \end{equation}
-The first inequality requires $W<T/512$. The second vanishes for $M=1$ and holds even when a hint is promised to be optimal. Substituting $W=\widetilde O(\rho\sqrt{sdT})$ gives the necessary perfect-hint cost
+The first inequality requires $W<T/512$. The second vanishes for $M=1$ and holds even when a hint is promised to be optimal. The upper bounds hold with high probability, while these lower bounds concern expectations; taking $\delta=1/T$ and using $0\leq R_T\leq2T$ and $R_{T,\mathcal H_0}\geq-2T$ converts the former into expected bounds with an additive $O(1)$. Substituting $W=\widetilde O(\rho\sqrt{sdT})$ gives the necessary perfect-hint cost
 \[
  \widetilde\Omega\!\left(
  \max\left\{\sqrt{MT},\frac1\rho\sqrt{\frac{dT}{s}}\right\}

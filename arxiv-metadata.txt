@@ -1,8 +1,8 @@
-Title: Shared Validation for Sparse Linear Bandits with Multiple Hints
+Title: Robustly Reusing the Past: Sparse Linear Bandits with Hints for Continual Learning
 
 Working author line: Richard Zhang
-Date: November 30, 2026
-Comments: 24 pages, 1 figure, 2 appendices.
+Date: December 25, 2026
+Comments: 27 pages, 1 figure, 2 appendices.
 Suggested primary category: cs.LG
 Possible cross-list: stat.ML
 Status: Research draft; not submitted to arXiv.
@@ -10,7 +10,7 @@ License: To be selected by the author during submission.
 Affiliation, coauthors, acknowledgments, and preferred author spelling: confirm before submission.
 
 Abstract:
-Motivated by hyperparameter optimization with multiple promising starting configurations and a small set of influential coordinates, we study stochastic linear bandits on the Euclidean unit ball with scalar additive noise, an unknown parameter having at most s nonzero coordinates, and M initial action hints. The support is unknown, and the parameter norm is unknown but bounded above and below by positive constants. We construct a shared-validation reduction that separates selection among hints from certification of their quality. For every robustness multiplier 1 <= rho <= sqrt(d/s), one algorithm achieves total regret O-tilde(rho*sqrt(sdT)) and regret O-tilde(sqrt(MT)+sqrt(dT/s)/rho) relative to the best supplied hint. The choice rho=1 retains the standard sparse regret guarantee; larger rho permits a larger worst-case bound in exchange for a smaller validation cost. Paired normalized perturbations provide both an unbiased hint reward and a projection of the parameter shared across every hint. A random sketch simultaneously certifies the residuals of all hints. Two lower bounds use only two-sparse parameters: a robustness-consistency obstruction of order dT and a perfect-hint search cost of order sqrt(MT) for 2 <= M <= d. These match the polynomial dependence throughout this robustness range for 2 <= s <= d and 1 <= M <= d in the nontrivial horizon regime. The dense specialization improves the previously established M^(2/3)*sqrt(T) multiple-hint upper bound to sqrt(MT), up to logarithms.
+A continual learner that retunes a model after every data or architecture change can warm-start from solutions that worked on earlier tasks, but these help only when the new task resembles an old one. We model this as a stochastic linear bandit on the unit ball whose unknown parameter has at most s of d nonzero coordinates, with M past solutions supplied as untrusted hints. Using paired perturbations and a shared random sketch that validates all hints at once, we give one algorithm that, for any trust level 1 <= rho <= sqrt(d/s), achieves regret O-tilde(rho*sqrt(sdT)) in the worst case and O-tilde(sqrt(MT)+sqrt(dT/s)/rho) relative to the best hint. Two lower bounds, using only two-sparse parameters, match both overhead terms in polynomial order for 2 <= s <= d and 1 <= M <= d when the worst-case regret is sufficiently sublinear. Across a sequence of tasks, reusing past solutions costs at most a factor rho over the from-scratch guarantee, remembering more of them has a sqrt(MT) price that is unavoidable in the worst case for M <= d, and a memory of order d/(s*rho^2) solutions costs no more than validating one. In the dense case, our bound improves the previous M^(2/3)*sqrt(T) multiple-hint rate to sqrt(MT), up to logarithms.
 
 Source entry point: main.tex
 Suggested compiler: pdfLaTeX
