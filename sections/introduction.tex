@@ -2,7 +2,7 @@
 \label{sec:intro}
 
 \paragraph{Motivation: continual learning reuses past solutions.}
-Models are rarely tuned once. A production system is retrained after every data refresh, every architecture change, and every shift in the target distribution, and each retraining reopens the question of which hyperparameters, data mixtures, or other configuration choices to use. A continual learner has an obvious resource: the solutions that worked on earlier tasks. These are valuable when the new task resembles an old one and harmful when it does not, and the learner does not know in advance which is the case. The central question of this paper is how to reuse past solutions without trusting them: how much exploiting the past can gain, what it must cost, and how many past solutions are worth remembering.
+A continual learner retunes its model after every data or architecture change, and the central question of this paper is how it can reuse solutions from earlier tasks without trusting them, since they help only when the new task resembles an old one.
 
 \paragraph{Promising configurations and a few influential hyperparameters.}
 Hyperparameter optimization can begin with several candidate settings: configurations retained from previous tasks in a continual sequence, successful defaults, or settings that performed well on related tasks. The optimizer would like to exploit these starting points while continuing to search when their apparent promise does not transfer. Meta-learning methods explicitly use configurations from similar datasets to initialize Bayesian hyperparameter optimization \citep{feurer2015initializing}.
